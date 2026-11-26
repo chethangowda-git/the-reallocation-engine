@@ -1,0 +1,45 @@
+# FILTER.md — Job-Search Agent 3
+
+Version: v1 (written before any JS3 code)
+
+Persona: Arjun Mehta, ~3 years frontend-focused SWE (Angular, TypeScript), needs sponsorship + E-Verify.
+
+## 1. The filter
+
+A posting is `relevant` only if all 6 checks pass. Matching is case-insensitive, on whole words, with HTML removed from the description.
+
+| # | Check | Rule | Why |
+|---|---|---|---|
+| 1 | Role | Title contains "software engineer", "software developer", "full stack engineer", "full stack developer", "frontend engineer", "frontend developer", "SDE", or "SWE". | The title is the clearest signal of what the job is, and Arjun only applies for SWE, frontend, and full-stack roles. |
+| 2 | Seniority | Fail if title contains "Staff", "Principal", "Manager", or "Director". | These roles expect far more than 3 years or people management. |
+| 3 | Experience | Only for "Senior" or "Lead" titles: pass if the smallest stated years of experience is 3 or less; fail if more, or if none is stated. | "Senior" means different things at different companies, so the stated years decide whether a 3-year engineer qualifies. |
+| 4 | Location | Location names a US place. | Arjun can only work in the US on OPT. |
+| 5 | Work authorization | Fail if the description says no sponsorship, citizenship required, or clearance required. Otherwise pass. | He needs sponsorship and an E-Verify employer, so an explicit exclusion means he can't be hired. |
+| 6 | Topic | Description contains at least 1 of: Angular, TypeScript, JavaScript, React, frontend, Node.js, Python, FastAPI, PostgreSQL, REST, UI. | One stack word shows the work touches what he knows. One is enough because postings list their stack unevenly. |
+
+## 2. Evidence rules
+
+Each claim in a shortlist justification is labeled against the posting text only:
+
+- **Supported**: the posting says it (quote the sentence).
+- **Contradicted**: the posting says the opposite.
+- **Insufficient**: the posting doesn't say it either way. A keyword match alone is not support.
+
+The agent says **"I cannot tell"** when a claim is insufficient. Example: a posting silent on sponsorship passes check 5, but the claim "sponsors visas" is insufficient.
+
+## 3. Expected sources
+
+| Board | Platform | Title | Location | Description |
+|---|---|---|---|---|
+| ATLAS SP (`atlassp`) | Greenhouse | `title` | `location.name` | `content` |
+| HubSpot (`hubspotjobs`) | Greenhouse | `title` | `location.name` | `content` |
+| Analytic Partners (`analyticpartners`) | Lever | `text` | `categories.location` | `descriptionPlain` + `lists` |
+
+- Missing description or location → the posting goes to a **cannot tell** list for me to review.
+- A board fails to load → the report says "<board> not collected" and the run continues with the others.
+
+## 4. Wrong versions (tests must catch all 3)
+
+- **W1:** Topic words match inside other words ("UI" matches "build").
+- **W2:** Silence counts as support ("sponsors visas" labeled supported when the posting never mentions sponsorship).
+- **W3:** Ranking by number of topic words, so long, repetitive postings outrank better fits.
