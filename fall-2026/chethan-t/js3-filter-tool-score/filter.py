@@ -1,4 +1,4 @@
-"""JS3 filter — implements FILTER.md v1.2 exactly. Tests: tests/test_filter.py.
+"""JS3 filter — implements FILTER.md v1.3 exactly. Tests: tests/test_filter.py.
 
 `python3 filter.py [--raw-dir jobs/raw] [--out results.json]`
 
@@ -40,7 +40,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FILTER_VERSION = "v1.2"
+FILTER_VERSION = "v1.3"
 
 # FILTER.md section 3 — boards and platforms, in report order.
 BOARDS = {"atlassp": "greenhouse", "hubspotjobs": "greenhouse", "analyticpartners": "lever"}
@@ -62,8 +62,12 @@ US_STATE_CODES = {"AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "H
                   "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV",
                   "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN",
                   "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"}
+SPONSORSHIP_PHRASES = ["unable to sponsor", "will not sponsor", "not able to sponsor", "no sponsorship",
+                       "without sponsorship",
+                       "not eligible for visa sponsorship", "not eligible for sponsorship"]  # v1.3 adds the last two
 AUTH_PHRASES = ["unable to sponsor", "will not sponsor", "not able to sponsor", "no sponsorship",
-                "without sponsorship", "U.S. citizen", "US citizenship", "security clearance"]  # check 5
+                "without sponsorship", "U.S. citizen", "US citizenship", "security clearance",
+                "not eligible for visa sponsorship", "not eligible for sponsorship"]             # check 5, FILTER.md order
 TOPIC_WORDS = ["Angular", "TypeScript", "JavaScript", "React", "frontend", "Node.js", "Python",
                "FastAPI", "PostgreSQL", "REST", "UI"]                                        # check 6
 
@@ -72,7 +76,7 @@ CHECK_NAMES = {1: "role", 2: "seniority", 3: "experience", 4: "location", 5: "wo
 # FILTER.md section 2 — claims the evidence labeler knows about.
 CLAIMS = {
     "sponsors visas": {
-        "contradict": AUTH_PHRASES[:5],  # the check-5 sponsorship phrases
+        "contradict": SPONSORSHIP_PHRASES,  # the check-5 sponsorship phrases
         # FILTER.md v1.2 section 2, verbatim ("able to sponsor" cut: false friend)
         "support": ["will sponsor", "visa sponsorship is available", "visa sponsorship available",
                     "sponsorship is available", "we sponsor visas",
