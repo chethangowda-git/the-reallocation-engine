@@ -8,15 +8,17 @@ turned down. For each one it gives the decision, who made it, the reason, and wh
 the data actually showed.
 
 Read it to see why the filter's rules are what they are, and how much each change
-mattered. Three decisions were made. One phrase was removed from the list that
+mattered. Four decisions were made. One phrase was removed from the list that
 counts as evidence of visa sponsorship, because it also matches "not able to
 sponsor". One extra text field was added to one job board's descriptions. One
 proposed widening of the job-title rule was rejected, because it would let
-sales-engineer roles through the title check.
+sales-engineer roles through the title check. And two phrases were added to the
+work-authorization check after a real posting said "not eligible for visa
+sponsorship" and the filter missed it.
 
-On the 163 postings collected on 26 November 2026, none of these changes altered
-a single result: the same 0 postings were kept and the same 163 rejected. The
-changes protect against cases this sample does not contain.
+On the 163 postings collected on 26 November 2026, no change altered a verdict:
+the same 0 postings were kept and the same 163 rejected. The last change did
+correct the record for one posting, which now shows that it excludes sponsorship.
 
 ## Record
 
@@ -33,6 +35,7 @@ changes protect against cases this sample does not contain.
 | "able to sponsor" as a support phrase for "sponsors visas" | **CUT** | Chethan |
 | Lever `additionalPlain` in the description | **ADDED** | Chethan |
 | "engineer" alone as a role word (check 1) | **REJECTED** | Chethan |
+| "not eligible for visa sponsorship", "not eligible for sponsorship" in check 5 (v1.3) | **ADDED** | Chethan |
 
 The years-of-experience parsing (check 3) and the "Remote with no country" rule
 (check 4) were Claude's interpretations in v1.1. Chethan approved them unchanged
@@ -70,9 +73,8 @@ and v1.2 writes them into FILTER.md. That is a change of status, not of behavior
   the reason; the change is kept as a precaution.**
 - The one Analytic Partners sponsorship statement in this sample, "This position is
   not eligible for visa sponsorship" (posting `006928a3…`, Data Science Co-Op), is in
-  the main description, not `additionalPlain`. Check 5 does not catch it under v1.2
-  either: none of its eight phrases match that wording. This gap is still open and
-  is Chethan's decision.
+  the main description, not `additionalPlain`. Check 5 did not catch it under v1.2
+  either: none of its eight phrases matched that wording. Closed in v1.3 (below).
 - One `additionalPlain` sentence is relevant to the persona and is now part of the
   description: "Additionally, Analytic Partners participates in the E-Verify program
   in certain locations, as required by law." No filter rule reads it.
@@ -108,3 +110,31 @@ check 1:
   then fail only check 2.
 - "Manager, Analytics Engineering, Data & AI Foundations" would not pass: "Engineering"
   is not the whole word "engineer".
+
+## ADDED (v1.3): "not eligible for visa sponsorship" and "not eligible for sponsorship" to check 5
+
+**Reason (Chethan):** a real exclusion was missed. Analytic Partners posting
+**`006928a3-9a6d-49a3-be4f-46d77f0bb302`** (Data Science Co-Op, Miami, Florida, United
+States) says "This position is not eligible for visa sponsorship", and none of the
+eight v1.2 check-5 phrases matched it.
+
+**Record:**
+
+- Filter: FILTER.md v1.3 (`d1647e4`). Tests first (`6d7bc82`: 3 failed on v1.2), then
+  `filter.py` (`47e137a`: 70 pass). Re-run: `e985c2b`.
+- Tests: both phrases are in `test_check5_each_phrase_fails`.
+  `test_not_eligible_for_visa_sponsorship_fails_check5` uses the posting's exact sentence.
+  `test_v12_phrase_list_version_is_caught` shows the v1.2 phrase list misses it.
+- The two phrases also count against the claim "sponsors visas": a posting that says
+  it is not eligible for sponsorship is labeled *contradicted*, with the sentence quoted.
+
+**Evidence (v1.2 run compared with the v1.3 run):**
+
+- **No verdict changed.** 0 kept, 163 rejected, 0 cannot tell, as before.
+- One posting changed: `006928a3` now fails checks **1 and 5** (was: check 1 only).
+  Check 5 matched "not eligible for visa sponsorship". No other posting changed.
+- `006928a3` was the only posting that failed exactly one check, so the sample now
+  has **no closest calls**. Under the fixed seeds, a rebuild would drop that row from
+  the audit sheet (31 to 30 rows; the 30 random rejects are unchanged) and would
+  replace 34 of the 40 label-sheet rows. The sheets were **not** regenerated: that is
+  Chethan's decision.
