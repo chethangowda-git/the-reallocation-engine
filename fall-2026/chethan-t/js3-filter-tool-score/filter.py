@@ -1,4 +1,4 @@
-"""JS3 filter — implements FILTER.md v1.3 exactly. Tests: tests/test_filter.py.
+"""JS3 filter — implements FILTER.md v1.4 exactly. Tests: tests/test_filter.py.
 
 `python3 filter.py [--raw-dir jobs/raw] [--out results.json]`
 
@@ -12,7 +12,8 @@ Verdicts: "relevant" (all 6 pass), "rejected" (at least one fails),
 these go to the cannot-tell list for Chethan, whatever the other checks say).
 
 Matching is case-insensitive on whole words: a word must not have a letter,
-digit, or underscore directly before or after it. HTML is removed from
+digit, or underscore directly before or after it. The one exception (v1.4):
+"RESTful" is matched case-sensitively (CASE_SENSITIVE_WORDS). HTML is removed from
 descriptions before any matching.
 
 Rules that were Claude's interpretations in v1.1 and are written into
@@ -40,7 +41,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FILTER_VERSION = "v1.3"
+FILTER_VERSION = "v1.4"
 
 # FILTER.md section 3 — boards and platforms, in report order.
 BOARDS = {"atlassp": "greenhouse", "hubspotjobs": "greenhouse", "analyticpartners": "lever"}
@@ -69,7 +70,8 @@ AUTH_PHRASES = ["unable to sponsor", "will not sponsor", "not able to sponsor", 
                 "without sponsorship", "U.S. citizen", "US citizenship", "security clearance",
                 "not eligible for visa sponsorship", "not eligible for sponsorship"]             # check 5, FILTER.md order
 TOPIC_WORDS = ["Angular", "TypeScript", "JavaScript", "React", "frontend", "Node.js", "Python",
-               "FastAPI", "PostgreSQL", "REST", "UI"]                                        # check 6
+               "FastAPI", "PostgreSQL", "REST API", "REST APIs", "RESTful", "UI"]           # check 6 (v1.4)
+CASE_SENSITIVE_WORDS = frozenset({"RESTful"})  # FILTER.md v1.4: the adjective "restful" must not match
 
 CHECK_NAMES = {1: "role", 2: "seniority", 3: "experience", 4: "location", 5: "work authorization", 6: "topic"}
 
@@ -88,7 +90,8 @@ CLAIMS = {
 # ------------------------------------------------------------------ matching
 def _pattern(word):
     parts = [re.escape(p) for p in word.split()]
-    return re.compile(r"(?<![A-Za-z0-9_])" + r"\s+".join(parts) + r"(?![A-Za-z0-9_])", re.IGNORECASE)
+    flags = 0 if word in CASE_SENSITIVE_WORDS else re.IGNORECASE
+    return re.compile(r"(?<![A-Za-z0-9_])" + r"\s+".join(parts) + r"(?![A-Za-z0-9_])", flags)
 
 
 def count_words(words, text):
