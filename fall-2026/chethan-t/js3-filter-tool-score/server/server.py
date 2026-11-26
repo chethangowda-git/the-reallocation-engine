@@ -12,6 +12,8 @@ Methods
   tools/list                 -> one tool: score_posting
   tools/call score_posting   -> verdict, failed checks, matched words, score
 Anything else with an id   -> error -32601 (method not found).
+Errors follow MCP 2025-11-25: an unknown tool is a protocol error (-32602); bad
+arguments or an unknown posting id is a tool result with isError: true.
 
 What the server reads (read-only, at startup, all local files):
   ../results.json                       the filter's output (FILTER.md version recorded there)
@@ -33,7 +35,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 JS3 = HERE.parent
-SERVER_INFO = {"name": "js3-score", "version": "0.1.0"}
+SERVER_INFO = {"name": "js3-score", "version": "0.1.1"}  # 0.1.1: bad arguments -> isError result
 SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]  # newest first
 SCORE_CONFIG = os.environ.get("JS3_SCORE_CONFIG", "B0")
 
@@ -120,7 +122,10 @@ def handle(msg):
         args = params.get("arguments") or {}
         pid = args.get("posting_id")
         if not isinstance(pid, str) or set(args) - {"posting_id"}:
-            return err(mid, -32602, "Invalid arguments: expected {\"posting_id\": string}")
+            # MCP 2025-11-25, Tools > Error Handling: input validation errors are tool
+            # execution errors (isError: true), not protocol errors.
+            return ok(mid, {"content": [{"type": "text", "text": "Invalid arguments: expected {\"posting_id\": string}"}],
+                            "isError": True})
         out = score_posting(pid)
         if out is None:
             return ok(mid, {"content": [{"type": "text", "text": f"Unknown posting id: {pid}"}], "isError": True})
