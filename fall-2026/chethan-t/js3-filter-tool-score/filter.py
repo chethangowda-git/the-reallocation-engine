@@ -1,4 +1,4 @@
-"""JS3 filter — implements FILTER.md v1.1 exactly. Tests: tests/test_filter.py.
+"""JS3 filter — implements FILTER.md v1.2 exactly. Tests: tests/test_filter.py.
 
 `python3 filter.py [--raw-dir jobs/raw] [--out results.json]`
 
@@ -15,19 +15,18 @@ Matching is case-insensitive on whole words: a word must not have a letter,
 digit, or underscore directly before or after it. HTML is removed from
 descriptions before any matching.
 
-Implementation choices FILTER.md does not spell out (listed so they can be audited):
-  - check 3 "stated years": a number (digits or one..ten), optionally "+",
-    or a range "3-5"/"3 to 5", followed by "years"/"yrs" and then the word
-    "experience" later in the same sentence (within 60 characters). The
-    smallest such number is used.
-  - check 4 "Remote with no country": the location contains the word "Remote"
-    and nothing else but punctuation once "Remote" is removed.
-  - "sponsors visas" claim (evidence rules, used for W2): contradicted by the
-    check-5 sponsorship phrases; supported only by the phrases in
-    CLAIMS["sponsors visas"]["support"]; anything else is insufficient.
-  - a Lever posting's description is descriptionPlain + each list's heading
-    and HTML-stripped content; additionalPlain is not included (FILTER.md
-    section 3 does not list it).
+Rules that were Claude's interpretations in v1.1 and are written into
+FILTER.md v1.2 (approved by Chethan after measuring):
+  - check 3 "stated years" parsing (FILTER.md section 1, written rules)
+  - check 4 "Remote" with no country (FILTER.md section 1, written rules)
+  - the "sponsors visas" support phrases (FILTER.md section 2), minus
+    "able to sponsor", which was cut as a false friend
+  - Lever description = descriptionPlain + lists + additionalPlain (section 3)
+
+Implementation choices FILTER.md still does not spell out (listed so they can be audited):
+  - "sponsors visas" is contradicted by a sentence with one of the check-5
+    sponsorship phrases, and contradictions are checked before support.
+  - each Lever list contributes its heading and its HTML-stripped content.
 """
 
 import argparse
@@ -41,7 +40,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FILTER_VERSION = "v1.1"
+FILTER_VERSION = "v1.2"
 
 # FILTER.md section 3 — boards and platforms, in report order.
 BOARDS = {"atlassp": "greenhouse", "hubspotjobs": "greenhouse", "analyticpartners": "lever"}
@@ -74,8 +73,9 @@ CHECK_NAMES = {1: "role", 2: "seniority", 3: "experience", 4: "location", 5: "wo
 CLAIMS = {
     "sponsors visas": {
         "contradict": AUTH_PHRASES[:5],  # the check-5 sponsorship phrases
+        # FILTER.md v1.2 section 2, verbatim ("able to sponsor" cut: false friend)
         "support": ["will sponsor", "visa sponsorship is available", "visa sponsorship available",
-                    "sponsorship is available", "we sponsor visas", "able to sponsor",
+                    "sponsorship is available", "we sponsor visas",
                     "offer visa sponsorship", "provide visa sponsorship"],
     },
 }
@@ -152,6 +152,7 @@ def normalize(job, platform, board):
         parts = [job.get("descriptionPlain") or ""]
         for lst in job.get("lists") or []:
             parts += [lst.get("text") or "", strip_html(lst.get("content"))]
+        parts.append(job.get("additionalPlain") or "")  # FILTER.md v1.2 section 3
         description = "\n".join(p.strip() for p in parts if p and p.strip())
         url = job.get("hostedUrl")
     else:
