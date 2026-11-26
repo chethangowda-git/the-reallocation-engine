@@ -17,8 +17,9 @@ part of it. The fetch server's safety promises held under test: it refused to re
 a local decoy file and a cloud-metadata address, obeyed a site's robots.txt, and
 refused a host outside its allowlist. It failed to answer a malformed message at all.
 
-Whether to trust either server is not decided here. That decision is Chethan's, and
-the line for it is left blank on purpose.
+Chethan made both trust decisions after reading these results. He trusts the JS3
+server for local use with Claude Code only, and the fetch server for public pages
+with its allowlist on. His decisions are recorded at the end of each section.
 
 ## Record
 
@@ -92,7 +93,8 @@ the line for it is left blank on purpose.
 - **A stable output shape.** No `outputSchema` is declared, so field names can change between versions.
 - **Spec-style validation errors** (gap 1) or handshake ordering (gap 2).
 
-**Trust decision:**
+**Trust decision:** *(Chethan, 2026-11-26)* Trusted for local use with Claude Code
+only, not for anyone else to install, because of the gaps found.
 
 ## 2. Official `fetch` server (mcp-server-fetch 2026.11.18)
 
@@ -137,4 +139,6 @@ the line for it is left blank on purpose.
 - **Behavior beyond this configuration and version.** Only `--no-readability-js` and
   `--allowed-hosts` runs of 2026.11.18 were tested.
 
-**Trust decision:**
+**Trust decision:** *(Chethan, 2026-11-26)* Trusted for fetching public pages with the
+allowlist on, because its private-address, robots.txt, and allowlist guards held
+under test.
