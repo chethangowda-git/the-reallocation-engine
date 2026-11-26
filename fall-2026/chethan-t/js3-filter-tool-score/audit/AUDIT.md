@@ -98,6 +98,10 @@ work:
 
 Check 1 rejects all three on the title, so check 6's match did no harm here.
 
+*Decision (Chethan, 2026-11-26): kept as a **known false friend**, cutting it is
+rejected. Arjun uses Python (FastAPI), and check 1 already blocks the data roles.*
+See [RULE_CHANGES.md](RULE_CHANGES.md#rejected-cutting-python-from-the-topic-words-kept-as-a-known-false-friend).
+
 **3. "Engineer" alone would match sales-engineer roles.** It was proposed and rejected
 before any change was made. If "engineer" were a role word, 10 HubSpot Solutions and
 PreSales Engineer sales roles would pass check 1: 8223099, 6887348, 7666937, 8222830,
@@ -125,6 +129,7 @@ All are in [RULE_CHANGES.md](RULE_CHANGES.md), with evidence:
 | Lever `additionalPlain` in the description | ADDED | v1.2 |
 | "engineer" alone as a role word | REJECTED | — |
 | "not eligible for (visa) sponsorship" in check 5 | ADDED | v1.3 |
+| Cut "Python" from the topic words | REJECTED (kept as a known false friend) | — |
 
-This audit proposes no further rule change. Whether to act on the "REST" and
-"Python" false friends, for example by requiring "REST API", is Chethan's decision.
+This audit proposes no further rule change. Chethan decided to keep "Python". Narrowing
+"REST" is Chethan's decision and is pending.

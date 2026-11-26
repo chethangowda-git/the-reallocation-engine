@@ -36,6 +36,7 @@ correct the record for one posting, which now shows that it excludes sponsorship
 | Lever `additionalPlain` in the description | **ADDED** | Chethan |
 | "engineer" alone as a role word (check 1) | **REJECTED** | Chethan |
 | "not eligible for visa sponsorship", "not eligible for sponsorship" in check 5 (v1.3) | **ADDED** | Chethan |
+| Cut "Python" from the topic words (check 6) | **REJECTED**: kept as a known false friend | Chethan |
 
 The years-of-experience parsing (check 3) and the "Remote with no country" rule
 (check 4) were Claude's interpretations in v1.1. Chethan approved them unchanged
@@ -151,3 +152,23 @@ eight v1.2 check-5 phrases matched it.
   cell and row is byte-for-byte unchanged, and `my_verdict` / `my_note` stay blank.
   Under v1.3 this row is no longer a closest call; it stays on the sheet as the row
   the v1.3 change corrected.
+
+## REJECTED: cutting "Python" from the topic words (kept as a known false friend)
+
+**Decision (Chethan, 2026-11-26):** keep "Python" in check 6. Arjun uses Python
+(FastAPI), and check 1 already blocks the data roles.
+
+**Evidence:** check 6 matched "Python" in 4 postings. In 3 of them the role is data
+or analytics work, not frontend or full-stack engineering:
+
+| Posting | Title | Sentence matched | Failed checks |
+|---|---|---|---|
+| 006928a3 | Data Science Co-Op | "Proficient in Python and SQL." | 1 role, 5 work authorization |
+| 8128853 | Manager, Analytics Engineering, Data & AI Foundations | "Experience with Python is a plus, but not required" | 1 role, 2 seniority |
+| 7988079 | Staff Analytics Engineer | "Experience with Python is a plus, but not required" | 1 role, 2 seniority |
+
+The fourth, 8208410 (Senior AI Engineer), is a software role. All three data or
+analytics postings fail check 1, so the false match changed no verdict. The risk
+that remains is a data role whose title happens to contain a check-1 phrase, such as
+"Software Engineer, Data". There, "Python" would pass check 6 for a job Arjun may not
+want. This sample has no such posting.
