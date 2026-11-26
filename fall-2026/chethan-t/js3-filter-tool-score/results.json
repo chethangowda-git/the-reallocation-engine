@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-11-26T05:25:19+00:00",
-  "filter_version": "v1.3",
-  "filter_md_sha256": "fa1a2a8140a5c2451ca6b083efbdb28edffa2abe161eac6cf6d8692b83f65ffa",
+  "run_at": "2026-11-26T18:00:43+00:00",
+  "filter_version": "v1.4",
+  "filter_md_sha256": "bdd53c69cf4c863657ec9daf6153256e2bf3747f58b5ca1de9682fff1160f2bd",
   "raw_dir": "jobs/raw",
   "boards": {
     "atlassp": {
@@ -157,7 +157,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -195,15 +196,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "7137634",
@@ -214,7 +211,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -252,15 +250,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986425",
@@ -921,7 +915,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -959,15 +954,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986171",
@@ -978,7 +969,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -1016,15 +1008,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986251",
@@ -5406,7 +5394,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -5446,15 +5435,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986418",
@@ -5465,7 +5450,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -5505,15 +5491,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "8161436",
@@ -5921,7 +5903,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -5961,15 +5944,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986360",
@@ -5980,7 +5959,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -6020,15 +6000,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986399",
@@ -6039,7 +6015,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -6079,15 +6056,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986345",
@@ -6484,14 +6457,16 @@
           "matched": [
             "Node.js",
             "Python",
-            "REST"
+            "REST APIs",
+            "RESTful"
           ]
         }
       ],
       "topic_counts": {
         "Node.js": 1,
         "Python": 1,
-        "REST": 1
+        "REST APIs": 1,
+        "RESTful": 1
       }
     },
     {
@@ -7208,7 +7183,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -7246,15 +7222,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986989",
@@ -7265,7 +7237,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -7303,15 +7276,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986981",
@@ -7322,7 +7291,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -7360,15 +7330,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "5986980",
@@ -7379,7 +7345,8 @@
       "verdict": "rejected",
       "failed_checks": [
         1,
-        4
+        4,
+        6
       ],
       "cannot_tell": [],
       "checks": [
@@ -7417,15 +7384,11 @@
         {
           "check": 6,
           "name": "topic",
-          "result": "pass",
-          "matched": [
-            "REST"
-          ]
+          "result": "fail",
+          "matched": []
         }
       ],
-      "topic_counts": {
-        "REST": 1
-      }
+      "topic_counts": {}
     },
     {
       "id": "7988079",

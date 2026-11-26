@@ -53,7 +53,7 @@ def test_handshake_list_and_call(tmp_path):
     assert json.loads(res["content"][0]["text"]) == out
     assert out["verdict"] == "rejected"
     assert [c["check"] for c in out["failed_checks"]] == [1, 3]
-    assert out["matched_words"]["6 topic"] == ["Node.js", "Python", "REST"]
+    assert out["matched_words"]["6 topic"] == ["Node.js", "Python", "REST APIs", "RESTful"]  # FILTER.md v1.4
     assert out["score"]["run"] == "B0" and isinstance(out["score"]["composite"], float)
     assert proc.stderr == ""
 
