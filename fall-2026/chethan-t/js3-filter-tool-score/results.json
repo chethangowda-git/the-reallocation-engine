@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-11-26T05:19:49+00:00",
-  "filter_version": "v1.2",
-  "filter_md_sha256": "6236fedac8e281cd935c2d6f9a93ffb080c01dfcb47866a0d63a3c3c156dfdbf",
+  "run_at": "2026-11-26T05:25:19+00:00",
+  "filter_version": "v1.3",
+  "filter_md_sha256": "fa1a2a8140a5c2451ca6b083efbdb28edffa2abe161eac6cf6d8692b83f65ffa",
   "raw_dir": "jobs/raw",
   "boards": {
     "atlassp": {
@@ -8343,7 +8343,8 @@
       "location": "Miami, Florida, United States",
       "verdict": "rejected",
       "failed_checks": [
-        1
+        1,
+        5
       ],
       "cannot_tell": [],
       "checks": [
@@ -8378,8 +8379,10 @@
         {
           "check": 5,
           "name": "work authorization",
-          "result": "pass",
-          "matched": []
+          "result": "fail",
+          "matched": [
+            "not eligible for visa sponsorship"
+          ]
         },
         {
           "check": 6,
