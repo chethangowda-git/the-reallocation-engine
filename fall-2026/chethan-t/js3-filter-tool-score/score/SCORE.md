@@ -17,8 +17,9 @@ Chethan judged relevant, so every result is a matter of one or two postings. One
 change, telling Claude the filter's result, removed the only false alarm and got all
 20 right. That rests on one posting moving across a threshold by a margin no bigger
 than the run-to-run noise. With a single relevant posting, a perfect score is not
-evidence of a good scorer. Two other changes made the scorer miss that one relevant
-posting, for structural reasons that do not depend on noise.
+evidence of a good scorer, so that result is reported as inconclusive. Two other
+changes made the scorer miss that one relevant posting, for structural reasons that
+do not depend on noise. Chethan kept the inherited baseline.
 
 ## Record
 
@@ -130,7 +131,7 @@ Claude answers, so they make no new calls.
 | B0 | baseline: prompt P1, posting text, no filter gate, relevant = Apply or Consider | 1 | 1 | 0 | 18 | TP 8208410 (fit 0.12, composite 0.211, Consider). FP 9bab7461 Support Business Analyst (fit 0.20, 0.235, Consider). 8112940 (fit 0.01, 0.178, Skip) is a true negative. |
 | B0-repeat | **none**: identical rerun, to measure noise | 1 | 1 | 0 | 18 | Same predictions. 2 of 20 fits changed (8208410 0.12 → 0.15; 8385611 0.01 → 0.02). |
 | C1 | **prompt** P1 → P2 | 1 | 1 | 0 | 18 | Same predictions. 8 fits moved: 8208410 0.12 → 0.30; 9bab7461 0.20 → 0.10 (composite 0.205, still Consider). |
-| C2 | **context**: also give Claude the filter's result | 1 | **0** | 0 | **19** | 9bab7461 fit 0.10 → 0.05, composite 0.205 → 0.19, which crosses the 0.20 floor → Skip. All 20 right. |
+| C2 | **context**: also give Claude the filter's result | 1 | **0** | 0 | **19** | 9bab7461 fit 0.10 → 0.05, composite 0.205 → 0.19, which crosses the 0.20 floor → Skip. All 20 right. **Inconclusive**: within noise. |
 | C3 | **setting**: relevant = Apply only | **0** | 0 | **1** | 19 | 8208410 drops (Consider is no longer enough). |
 | C4 | **filter file**: FILTER.md v1.3 as a hard gate | 0 | 0 | 1 | 19 | No change from C3. All 20 heldout postings are filter-rejected → Skip. |
 
@@ -142,7 +143,7 @@ Claude answers, so they make no new calls.
 - **C1 (prompt).** No change in counts. The prompt did move Claude's numbers in the
   intended direction: the real software role went up and the analyst role went down.
   The scorer's thresholds absorbed it.
-- **C2 (context).** It removed the false alarm, but through **one posting moving 0.05,
+- **C2 (context): inconclusive.** It removed the false alarm, but through **one posting moving 0.05,
   and crossing the floor by 0.01**. That is barely more than the noise seen in
   B0-repeat. It is a hint, not a result. "All 20 right" means one relevant posting found
   and 19 others left out; that is not a measured accuracy. Telling Claude the filter's verdict may also
@@ -159,7 +160,13 @@ Also visible: sponsorship "unknown" alone contributes 0.5 × 0.35 = **0.175**, j
 under the 0.20 Consider floor. So any fit ≥ 0.083 tips a posting into Consider. The
 scorer's decisions on this data come down to Claude's fit crossing a very small number.
 
-Which configuration to keep is Chethan's decision. The data does not pick one.
+**Decision (Chethan, 2026-11-26): keep the inherited baseline, B0.** C2 is
+**inconclusive**. Its only gain, removing the false alarm on 9bab7461, came from one
+fit moving 0.05 and the composite crossing the 0.20 floor by 0.01. That is within the
+run-to-run noise seen in B0-repeat (fits moving by up to 0.03), and with 1 relevant
+heldout posting there is no way to tell a real improvement from chance. C1 changed
+no prediction. C3 and C4 lose the one relevant posting for structural reasons. B0 is
+also the configuration the tool server reports.
 
 ## Persistence is not training
 
