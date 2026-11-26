@@ -63,6 +63,11 @@ def normalize_lever_without_additional(job, platform, board):
             "description": description or None}
 
 
+# FILTER.md v1.2 check-5 phrases — before "not eligible for (visa) sponsorship" was added.
+AUTH_PHRASES_V12 = ["unable to sponsor", "will not sponsor", "not able to sponsor", "no sponsorship",
+                    "without sponsorship", "U.S. citizen", "US citizenship", "security clearance"]
+
+
 # W3 — ranking counts every repeat of a topic word.
 def topic_score_counts_repeats(result):
     return sum(result["topic_counts"].values())

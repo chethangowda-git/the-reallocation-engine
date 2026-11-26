@@ -334,11 +334,34 @@ def test_check4_location(loc, result):
 @pytest.mark.parametrize("phrase", [
     "unable to sponsor", "will not sponsor", "not able to sponsor", "no sponsorship",
     "without sponsorship", "U.S. citizen", "US citizenship", "security clearance",
+    "not eligible for visa sponsorship", "not eligible for sponsorship",
 ])
 def test_check5_each_phrase_fails(phrase):
     r = flt.evaluate(posting(description=f"React role. Note: {phrase} applies here."))
     assert check(r, 5)["result"] == "fail"
     assert check(r, 5)["matched"] == [phrase]
+
+
+# The sentence found in Analytic Partners posting 006928a3 (FILTER.md v1.3).
+NOT_ELIGIBLE = "Data science co-op in Miami. This position is not eligible for visa sponsorship."
+
+
+def not_eligible_holds():
+    r = flt.evaluate(posting(description=NOT_ELIGIBLE))
+    claim = flt.label_claim("sponsors visas", NOT_ELIGIBLE)
+    return (check(r, 5)["result"] == "fail"
+            and check(r, 5)["matched"] == ["not eligible for visa sponsorship"]
+            and claim["label"] == "contradicted"
+            and claim["quote"] == "This position is not eligible for visa sponsorship.")
+
+
+def test_not_eligible_for_visa_sponsorship_fails_check5():
+    assert not_eligible_holds()
+
+
+def test_v12_phrase_list_version_is_caught(monkeypatch):
+    monkeypatch.setattr(flt, "AUTH_PHRASES", wrong.AUTH_PHRASES_V12)
+    assert not not_eligible_holds()
 
 
 def test_check5_silent_passes():
