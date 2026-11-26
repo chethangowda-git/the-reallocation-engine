@@ -72,15 +72,24 @@ def test_unknown_posting_is_a_tool_error_not_a_protocol_error(tmp_path):
     assert "Unknown posting id" in replies[1]["result"]["content"][0]["text"]
 
 
-@pytest.mark.parametrize("params", [
-    {"name": "delete_everything", "arguments": {}},                              # unknown tool
-    {"name": "score_posting", "arguments": {}},                                  # missing id
-    {"name": "score_posting", "arguments": {"posting_id": 8208410}},             # wrong type
-    {"name": "score_posting", "arguments": {"posting_id": "8208410", "x": 1}},   # extra argument
-])
-def test_bad_tool_calls_are_invalid_params(tmp_path, params):
-    replies, _, _ = session([INIT, req(2, "tools/call", params)], tmp_path)
+def test_unknown_tool_is_a_protocol_error(tmp_path):
+    # MCP 2025-11-25, Tools > Error Handling: unknown tools are protocol errors.
+    replies, _, _ = session([INIT, req(2, "tools/call", {"name": "delete_everything", "arguments": {}})], tmp_path)
     assert replies[1]["error"]["code"] == -32602
+
+
+@pytest.mark.parametrize("args", [
+    {},                                        # missing id
+    {"posting_id": 8208410},                   # wrong type
+    {"posting_id": "8208410", "x": 1},         # extra argument
+])
+def test_bad_arguments_are_tool_errors_not_protocol_errors(tmp_path, args):
+    # MCP 2025-11-25, Tools > Error Handling: input validation errors are tool execution
+    # errors, reported in the result with isError: true, so the model can self-correct.
+    replies, _, _ = session([INIT, req(2, "tools/call", {"name": "score_posting", "arguments": args})], tmp_path)
+    assert "error" not in replies[1]
+    assert replies[1]["result"]["isError"] is True
+    assert "Invalid arguments" in replies[1]["result"]["content"][0]["text"]
 
 
 def test_protocol_errors(tmp_path):
