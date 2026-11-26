@@ -27,6 +27,42 @@ def label_claim_silence_is_support(claim, text):
     return {"claim": claim, "label": "supported", "quote": None, "say": None}  # the bug
 
 
+# v1.1 support list (still has "able to sponsor") checked BEFORE contradictions,
+# so "not able to sponsor" reads as support.
+_SUPPORT_V11 = ["will sponsor", "visa sponsorship is available", "visa sponsorship available",
+                "sponsorship is available", "we sponsor visas", "able to sponsor",
+                "offer visa sponsorship", "provide visa sponsorship"]
+
+
+def _has(phrase, s):
+    return re.search(r"(?<![A-Za-z0-9_])" + r"\s+".join(map(re.escape, phrase.split())) + r"(?![A-Za-z0-9_])",
+                     s, re.IGNORECASE) is not None
+
+
+def label_claim_support_first(claim, text):
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text or "") if s.strip()]
+    for s in sents:
+        if any(_has(p, s) for p in _SUPPORT_V11):
+            return {"claim": claim, "label": "supported", "quote": s, "say": None}
+    for s in sents:
+        if any(_has(p, s) for p in _NEGATIVE):
+            return {"claim": claim, "label": "contradicted", "quote": s, "say": None}
+    return {"claim": claim, "label": "insufficient", "quote": None, "say": "I cannot tell"}
+
+
+# v1.1 Lever mapping — additionalPlain left out, so a check-5 phrase there is missed.
+def normalize_lever_without_additional(job, platform, board):
+    import filter as flt  # strip_html only; this never calls normalize
+    parts = [job.get("descriptionPlain") or ""]
+    for lst in job.get("lists") or []:
+        parts += [lst.get("text") or "", flt.strip_html(lst.get("content"))]
+    description = "\n".join(p.strip() for p in parts if p and p.strip())
+    location = (job.get("categories") or {}).get("location")
+    return {"id": str(job.get("id")), "board": board, "title": job.get("text") or "",
+            "url": job.get("hostedUrl"), "location": (location or "").strip() or None,
+            "description": description or None}
+
+
 # W3 — ranking counts every repeat of a topic word.
 def topic_score_counts_repeats(result):
     return sum(result["topic_counts"].values())

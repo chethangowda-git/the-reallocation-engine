@@ -103,6 +103,22 @@ def test_w2_supported_needs_a_quoted_sentence():
     assert r["say"] is None
 
 
+def not_able_holds():
+    r = flt.label_claim("sponsors visas", "Great role. We are not able to sponsor visas at this time.")
+    return (r["label"] == "contradicted"
+            and r["quote"] == "We are not able to sponsor visas at this time."
+            and "able to sponsor" not in flt.CLAIMS["sponsors visas"]["support"])
+
+
+def test_not_able_to_sponsor_is_contradicted_never_supported():
+    assert not_able_holds()
+
+
+def test_support_first_with_able_to_sponsor_version_is_caught(monkeypatch):
+    monkeypatch.setattr(flt, "label_claim", wrong.label_claim_support_first)
+    assert not not_able_holds()
+
+
 def test_w2_keyword_alone_is_not_support():
     # "sponsor" appears, but not as a statement that the employer sponsors visas
     r = flt.label_claim("sponsors visas", "We proudly sponsor local hackathons.")
@@ -228,16 +244,31 @@ def test_unstripped_html_version_is_caught(monkeypatch):
 
 
 # ================================================================== Lever mapping
-def test_lever_mapping_uses_text_location_descriptionplain_and_lists():
+def test_lever_mapping_uses_text_location_descriptionplain_lists_and_additional():
     job = lever_job("L1", text="Frontend Engineer", location="Miami, Florida, United States",
                     description="Join our analytics team.",
                     lists=[{"text": "What you'll do", "content": "<li>Build the <b>Angular</b> app</li>"}],
-                    additional="We also like Python.")  # additionalPlain is NOT in FILTER.md's mapping
+                    additional="We also like Python.")  # additionalPlain IS in the mapping since v1.2
     p = flt.normalize(job, "lever", "analyticpartners")
     assert (p["id"], p["title"], p["location"], p["url"]) == (
         "L1", "Frontend Engineer", "Miami, Florida, United States", "https://jobs.lever.co/x/L1")
-    assert "Angular" in p["description"] and "Python" not in p["description"]
-    assert check(flt.evaluate(p), 6)["matched"] == ["Angular"]
+    assert "Angular" in p["description"] and "Python" in p["description"]
+    assert check(flt.evaluate(p), 6)["matched"] == ["Angular", "Python"]
+
+
+def additional_holds():
+    job = lever_job("L2", text="Software Engineer", description="Build React apps.",
+                    additional="Please note: we will not sponsor visas for this position.")
+    return check(flt.evaluate(flt.normalize(job, "lever", "analyticpartners")), 5)["matched"] == ["will not sponsor"]
+
+
+def test_check5_phrase_in_lever_additionalplain_is_caught():
+    assert additional_holds()
+
+
+def test_lever_mapping_without_additional_version_is_caught(monkeypatch):
+    monkeypatch.setattr(flt, "normalize", wrong.normalize_lever_without_additional)
+    assert not additional_holds()
 
 
 def test_greenhouse_mapping():
