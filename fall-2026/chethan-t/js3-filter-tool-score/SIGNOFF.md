@@ -7,15 +7,15 @@
 *By my own hand checks:*
 - **The filter's rejects are right on a random sample.** I read 31 rejected postings (30 random, seed 7375, plus 1 closest call) and agreed with all 31 (`audit/audit_sheet.csv`, `2461157`).
 - **Which postings are worth Arjun's time.** I labeled 40 rejected postings for relevance (`labels/label_sheet.csv`). I then found and corrected my own wrong label on 8112940, Dublin and Principal (`5db26d4`). 1 of 40 remains relevant: 8208410.
-- **The filter rules are mine.** FILTER.md v1 through v1.3, each committed alone (`c1f457f`, `80aff12`, `01393c9`, `d1647e4`).
+- **The filter rules are mine.** FILTER.md v1 through v1.4, each committed alone (`c1f457f`, `80aff12`, `01393c9`, `d1647e4`, `4ef2b80`).
 
-*By tests, all written by Claude (80 tests, `python3 -m pytest -q`, 80 passed in Claude's runs on 2026-11-26):*
+*By tests, all written by Claude (88 tests, `python3 -m pytest -q`, 88 passed in Claude's runs on 2026-11-26):*
 - **W1, whole-word matching:** `test_w1_real_filter_matches_whole_words_only`, `test_w1_substring_version_is_caught`
 - **W2, silence is not support:** `test_w2_real_filter_says_i_cannot_tell_on_silence`, `test_w2_silence_as_support_version_is_caught`, `test_w2_keyword_alone_is_not_support`, `test_w2_supported_needs_a_quoted_sentence`
 - **W3, each topic word counts once:** `test_w3_real_ranking_counts_each_topic_word_once`, `test_w3_count_repeats_version_is_caught`, `test_w3_rank_includes_only_relevant_postings`
 - **Missing fields go to cannot-tell:** `test_missing_fields_go_to_cannot_tell`, `test_missing_fields_ignored_version_is_caught`, `test_remote_with_no_country_is_cannot_tell`
 - **A failed board is "not collected" and the run continues:** `test_board_failure_reported_and_run_continues`, `test_failure_as_empty_board_version_is_caught`, `test_transport_error_is_not_collected`, `test_empty_board_is_collected_not_failed`, `test_latest_raw_file_is_used_and_lookalike_board_names_ignored`
-- **My v1.2 and v1.3 rule changes hold:** `test_not_able_to_sponsor_is_contradicted_never_supported`, `test_support_first_with_able_to_sponsor_version_is_caught`, `test_check5_phrase_in_lever_additionalplain_is_caught`, `test_lever_mapping_without_additional_version_is_caught`, `test_not_eligible_for_visa_sponsorship_fails_check5`, `test_v12_phrase_list_version_is_caught`
+- **My v1.2, v1.3 and v1.4 rule changes hold:** `test_not_able_to_sponsor_is_contradicted_never_supported`, `test_support_first_with_able_to_sponsor_version_is_caught`, `test_check5_phrase_in_lever_additionalplain_is_caught`, `test_lever_mapping_without_additional_version_is_caught`, `test_not_eligible_for_visa_sponsorship_fails_check5`, `test_v12_phrase_list_version_is_caught`, `test_check6_rest_v14`, `test_rest_v14_holds`, `test_v13_bare_rest_version_is_caught`, `test_case_insensitive_restful_version_is_caught`
 - **HTML is stripped; fields map per board:** `test_html_is_stripped_before_matching`, `test_unstripped_html_version_is_caught`, `test_greenhouse_mapping`, `test_lever_mapping_uses_text_location_descriptionplain_lists_and_additional`
 - **Each of the six checks:** `test_check1_role`, `test_check2_seniority`, `test_check3_experience`, `test_check4_location`, `test_check5_each_phrase_fails`, `test_check5_silent_passes`, `test_all_checks_run_and_every_failure_is_recorded`, `test_exactly_one_failed_check_is_recorded_as_one`, `test_relevant_when_all_six_pass`
 - **Tool server protocol and transcript:** `test_handshake_list_and_call`, `test_unscored_posting_has_null_score_and_says_why`, `test_unknown_posting_is_a_tool_error_not_a_protocol_error`, `test_unknown_tool_is_a_protocol_error`, `test_bad_arguments_are_tool_errors_not_protocol_errors`, `test_protocol_errors`, `test_unsupported_protocol_version_gets_servers_newest`, `test_transcript_logs_every_line_both_directions_unedited`
@@ -34,8 +34,7 @@
 - **Run-to-run noise beyond one repeat.** Only the baseline was repeated. Claude's fits vary between runs.
 - **The fetch server's default configuration.** Only `--no-readability-js` and `--allowed-hosts` were tested. The Node.js/npm path, 5 MiB cap, encodings, and proxy were not.
 - **The JS3 server's remaining gaps.** It answers before `initialize`, and it agrees to protocol versions it only partly implements. The "no network" claim was checked from its imports, not with a runtime trace.
-- **The shortlist claim labels.** They are Claude's drafts, and I have not reviewed them yet.
-- **The "REST" narrowing.** It is not applied: FILTER.md is still v1.3, pending my wording decision.
+- **The shortlist claim labels.** They are Claude's drafts, and I have not reviewed them yet. The shortlist also picked its 3 closest rejects under v1.3; under v1.4 the third would differ.
 
 **Not claiming:**
 - That this agent finds jobs worth Arjun's time. The filter kept 0 of 163 and rejected the one posting I labeled relevant (8208410).

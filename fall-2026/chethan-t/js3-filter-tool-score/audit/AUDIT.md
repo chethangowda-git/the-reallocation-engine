@@ -89,6 +89,10 @@ rejections: both fail checks 1 (role) and 4 (location), so the false match did n
 change a verdict. The risk is a posting that passes checks 1–5 and reaches check 6 only
 because of "week of rest".
 
+*Decision (Chethan, 2026-11-26): fixed in FILTER.md v1.4. "REST" is replaced by "REST
+API", "REST APIs", and case-sensitive "RESTful". All 13 "rest" postings now fail check 6.
+8208410 still passes it.* See [RULE_CHANGES.md](RULE_CHANGES.md).
+
 **2. "Python" matches data-science and analytics roles.** Python is a real stack word
 for the persona, but matching it does not mean the job is frontend or full-stack
 work:
@@ -130,6 +134,8 @@ All are in [RULE_CHANGES.md](RULE_CHANGES.md), with evidence:
 | "engineer" alone as a role word | REJECTED | — |
 | "not eligible for (visa) sponsorship" in check 5 | ADDED | v1.3 |
 | Cut "Python" from the topic words | REJECTED (kept as a known false friend) | — |
+| "REST" → "REST API", "REST APIs", "RESTful" (case-sensitive) | CHANGED | v1.4 |
 
-This audit proposes no further rule change. Chethan decided to keep "Python". Narrowing
-"REST" is Chethan's decision and is pending.
+This audit proposes no further rule change. Chethan decided to keep "Python" and to
+narrow "REST" (v1.4). The audit verdicts above were made under v1.3, and the v1.4
+change altered no verdict.

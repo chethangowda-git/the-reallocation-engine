@@ -37,6 +37,7 @@ correct the record for one posting, which now shows that it excludes sponsorship
 | "engineer" alone as a role word (check 1) | **REJECTED** | Chethan |
 | "not eligible for visa sponsorship", "not eligible for sponsorship" in check 5 (v1.3) | **ADDED** | Chethan |
 | Cut "Python" from the topic words (check 6) | **REJECTED**: kept as a known false friend | Chethan |
+| "REST" in check 6 → "REST API", "REST APIs", "RESTful" (case-sensitive) (v1.4) | **CHANGED**: bare "REST" CUT | Chethan |
 
 The years-of-experience parsing (check 3) and the "Remote with no country" rule
 (check 4) were Claude's interpretations in v1.1. Chethan approved them unchanged
@@ -172,3 +173,48 @@ analytics postings fail check 1, so the false match changed no verdict. The risk
 that remains is a data role whose title happens to contain a check-1 phrase, such as
 "Software Engineer, Data". There, "Python" would pass check 6 for a job Arjun may not
 want. This sample has no such posting.
+
+## CHANGED (v1.4): "REST" narrowed to "REST API" / "REST APIs" / "RESTful" (case-sensitive)
+
+**Decision (Chethan, 2026-11-26):** in check 6, match "REST API" or "REST APIs" (whole
+words, case-insensitive), or "RESTful" case-sensitive only, so the adjective "restful"
+does not match. Bare "REST" is cut.
+
+**Why it changed twice before landing:** Chethan's first wording was "REST API" or
+"RESTful". Before any edit, Claude measured it against the data. "REST API" matched
+**0 times**, because the only real REST mention in 163 postings is the plural "REST
+APIs" (8208410), and under whole-word matching the trailing "s" blocks "REST API".
+Case-insensitive "RESTful" would also match the adjective "restful". Chethan added
+the plural and made "RESTful" case-sensitive.
+
+**Record:** FILTER.md v1.4 `4ef2b80` (committed alone). Tests first `51bbc68` (6 failed
+on v1.3). `filter.py` `a1816e8` (88 pass). Re-run `02b870a`. Tests:
+`test_check6_rest_v14` (REST APIs, REST API, RESTful match; "week of rest" and
+"restful" do not), `test_v13_bare_rest_version_is_caught`,
+`test_case_insensitive_restful_version_is_caught`.
+
+**Evidence (v1.3 run compared with the v1.4 run):**
+
+| Word | v1.3 | v1.4 |
+|---|---|---|
+| bare "REST" | 14 postings, 13 of them the word "rest" ("week of rest", "rest assured") | not a topic word |
+| "REST API" | — | 0 postings |
+| "REST APIs" | — | 1 posting (8208410) |
+| "RESTful" (case-sensitive) | — | 1 posting (8208410) |
+| adjective "restful" | — | 0 postings in the data; excluded by case |
+
+- **No verdict changed:** 0 kept, 163 rejected, 0 cannot tell.
+- **13 postings now also fail check 6.** They matched only the word "rest": 5988680, 7137634, 5986173,
+  5986171, 5986419, 5986418, 5986358, 5986360, 5986399, 5986990, 5986989, 5986981,
+  5986980. Failed checks went from [1, 4] to [1, 4, 6].
+- **8208410:** its check-6 words changed from Node.js, Python, REST to Node.js, Python, REST
+  APIs, RESTful. Its distinct-topic-word count went from 3 to 4, because one concept now
+  counts as two topic words. That affects ranking only, and with 0 kept nothing is ranked.
+- **No score changed.** The scorer does not read check 6, and C4's gate reads only the
+  verdict. `metrics.json` recomputed identically. The tool server's B0 scores are the same.
+- **Downstream, not updated (Chethan's call):**
+  - `shortlist/SHORTLIST.md` chose its 3 closest rejects under v1.3. Under v1.4 the third
+    would be 7988079 (Staff Analytics Engineer), not 5986171, which now fails three checks.
+    5986171 still illustrates the relevance-is-not-entailment case as it was under v1.3.
+  - The audit sheet's `matched_words` for 5986358 and 5986981 still show the v1.3
+    values ("check 6: REST").
