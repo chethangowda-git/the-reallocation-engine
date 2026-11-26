@@ -138,3 +138,16 @@ eight v1.2 check-5 phrases matched it.
   the audit sheet (31 to 30 rows; the 30 random rejects are unchanged) and would
   replace 34 of the 40 label-sheet rows. The sheets were **not** regenerated: that is
   Chethan's decision.
+
+**Sheet decision (Chethan):** neither sheet is regenerated.
+
+- Label sheet: unchanged (40 rows, drawn under v1.2 with seed 7376). Labels judge
+  relevance, not the filter's verdict, so the v1.2 draw remains a valid sample.
+- Audit sheet: unchanged at 31 rows. The `006928a3` row was **drawn under v1.2** as
+  the only closest call (`audit/sampling.json` still lists it under `closest_calls`,
+  which was true for that draw). Only two of its cells were **updated to the v1.3
+  values**. `failed_check` went from "1 role" to "1 role; 5 work authorization".
+  `matched_words` gained "check 5: not eligible for visa sponsorship". Every other
+  cell and row is byte-for-byte unchanged, and `my_verdict` / `my_note` stay blank.
+  Under v1.3 this row is no longer a closest call; it stays on the sheet as the row
+  the v1.3 change corrected.
