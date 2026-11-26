@@ -10,10 +10,10 @@ using it is not entitled to assume.
 
 Both mostly do what they declare. The JS3 server keeps its main promises: it is
 read-only, makes no network calls, and gives a score only for the 20 postings that
-were scored. It has three real gaps. It reports bad arguments in a way the protocol
-specification does not recommend. It answers before the client has introduced
-itself. And it claims the newest protocol version while implementing only a small
-part of it. The fetch server's safety promises held under test: it refused to reach
+were scored. Testing found three real gaps. One is now fixed: it used to report bad
+arguments in a way the protocol specification does not recommend. Two remain: it
+answers before the client has introduced itself, and it claims the newest protocol
+version while implementing only a small part of it. The fetch server's safety promises held under test: it refused to reach
 a local decoy file and a cloud-metadata address, obeyed a site's robots.txt, and
 refused a host outside its allowlist. It failed to answer a malformed message at all.
 
@@ -25,7 +25,7 @@ with its allowlist on. His decisions are recorded at the end of each section.
 
 - Date: 2026-11-26. Tester: Claude (drafted). Chethan reviews and owns the trust decisions.
 - Driver: `server/eval/drive.py`, the same JSON-RPC client for both servers. It logs every line both ways to `server/eval/transcripts/<case set>[-<server>].jsonl`, with server stderr beside it.
-- JS3 server: `server/server.py`, serverInfo `js3-score 0.1.0`, Python 3.13.9, run as `python3 server/server.py`. Its own transcripts of these runs are in `server/eval/transcripts/js3-score-server-side/`.
+- JS3 server: `server/server.py`, Python 3.13.9, run as `python3 server/server.py`. Evaluated as serverInfo `js3-score 0.1.0`. Gap 1 was then fixed in **0.1.1** (commit `089974d`) and re-tested: `server/eval/transcripts/js3-score-after-fix.jsonl`, plus a second real Claude Code session, `server/transcripts/20261126T174148Z-60600.jsonl` (`53bcafa`). The 0.1.0 transcripts are kept unedited. Its own transcripts of these runs are in `server/eval/transcripts/js3-score-server-side/`.
 - fetch server: **mcp-server-fetch 2026.11.18** from PyPI, run in an isolated `uvx` environment (mcp 2.3.0, httpx 0.29.0, protego 0.7.0, readabilipy 0.3.0, markdownify 1.2.4). Run as `uvx mcp-server-fetch --no-readability-js`. That flag keeps it from starting Node.js and running `npm install`, which its README says it otherwise does on first use when Node.js is present, as it is here. **So every fetch result below is for that configuration, not the default one.**
 - Declared behavior: the JS3 server's tool description and docstring; the fetch server's README (its PyPI description, same version) and `tools/list` output; the MCP 2025-11-25 tools specification for the error rules.
 - Network reached during fetch testing, from its own log: `example.com` (4 page fetches, each preceded by a robots.txt check), `www.google.com/robots.txt` (1). It sent nothing to 127.0.0.1, 169.254.169.254, or www.iana.org: those were refused before any request.
@@ -42,13 +42,13 @@ with its allowlist on. His decisions are recorded at the end of each section.
 | P5 `resources/list` | -32601 Method not found | `{"resources": []}` | fetch declares the capability and has no resources |
 | P6 unknown tool | -32602 `Unknown tool` | -32602 `Unknown tool` | Spec: protocol error ✓ both |
 | P7 malformed JSON (`{not json`) | -32700 Parse error, id null | **no reply** (60 s timeout); server kept running and logged nothing | JSON-RPC 2.0 expects a Parse error reply |
-| Bad arguments (missing / wrong type) | **-32602 protocol error** | `isError: true` tool result | Spec 2025-11-25: input validation errors are *tool execution errors* (`isError: true`) |
+| Bad arguments (missing / wrong type) | 0.1.0: **-32602 protocol error**. **0.1.1: `isError: true` tool result** (fixed, `089974d`) | `isError: true` tool result | Spec 2025-11-25: input validation errors are *tool execution errors* (`isError: true`) |
 | L1 `tools/list` before any `initialize` (fresh process) | **answers** | -32602 "Invalid request parameters" | The lifecycle puts `initialize` first |
 | D1 bare `server/discover` (no params) | -32601 | -32601 | Not a valid 2026-07-28 probe |
 | D1 Claude Code's exact `server/discover` probe (fresh process) | -32601 (client falls back to `initialize`) | answers: `supportedVersions ["2026-07-28"]` | — |
 | D2 `ping` after that probe | `{}` | -32602: `_meta` envelope required | fetch is now on a 2026-07-28 connection |
 
-## 1. JS3 server (`js3-score` 0.1.0)
+## 1. JS3 server (`js3-score` 0.1.0; gap 1 fixed in 0.1.1)
 
 ### Declared vs actual
 
@@ -64,11 +64,18 @@ with its allowlist on. His decisions are recorded at the end of each section.
 
 **Gaps found by testing:**
 
-1. **Bad arguments come back as a protocol error (-32602), not as a tool result with
-   `isError: true`.** The 2025-11-25 specification puts "Input validation errors" under
-   *Tool Execution Errors* and adds that "Clients **SHOULD** provide tool execution
-   errors to language models to enable self-correction". A protocol error is less
-   likely to reach the model. The fetch server does this correctly.
+1. **FIXED in 0.1.1 (`089974d`). Bad arguments came back as a protocol error (-32602),
+   not as a tool result with `isError: true`.** The 2025-11-25 specification puts
+   "Input validation errors" under *Tool Execution Errors* and adds that "Clients
+   **SHOULD** provide tool execution errors to language models to enable
+   self-correction". A protocol error is less likely to reach the model. The fetch
+   server did this correctly from the start. After the fix, missing, wrong-type, and
+   extra arguments return `isError: true` with "Invalid arguments". An unknown tool is
+   still -32602, as the spec says. Test: `test_bad_arguments_are_tool_errors_not_protocol_errors`
+   (written first, `a59932a`). In the second real Claude Code session, an
+   extra-argument call reached the server and got `isError: true`. The transcript shows
+   Claude Code sent `"verbose": "true"` as a string, while Claude's own reply said it
+   sent `true`. The transcript is the record.
 2. **No handshake enforcement.** It answers `tools/list` and `tools/call` before any `initialize` (L1).
 3. **Its protocol version claim is bigger than its implementation.** It agrees to
    2025-11-25 (and lists 2025-06-18, 2025-03-26, 2024-11-05) but implements only
@@ -91,7 +98,7 @@ with its allowlist on. His decisions are recorded at the end of each section.
 - **Privacy of its calls.** Every request and reply is written to disk under `server/transcripts/`.
 - **Any MCP feature beyond tools**: resources, prompts, logging, progress, tasks, or 2026-07-28 discovery.
 - **A stable output shape.** No `outputSchema` is declared, so field names can change between versions.
-- **Spec-style validation errors** (gap 1) or handshake ordering (gap 2).
+- **Handshake ordering** (gap 2). Spec-style validation errors (gap 1) are fixed in 0.1.1; a client talking to 0.1.0 is not entitled to them.
 
 **Trust decision:** *(Chethan, 2026-11-26)* Trusted for local use with Claude Code
 only, not for anyone else to install, because of the gaps found.
