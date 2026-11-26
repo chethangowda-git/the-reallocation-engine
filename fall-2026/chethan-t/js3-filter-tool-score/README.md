@@ -27,7 +27,7 @@ results are hints, not findings. Everything below says exactly what ran.
 
 | Path | What |
 |---|---|
-| `FILTER.md` | The filter's rules. Written and changed only by Chethan (v1.3). |
+| `FILTER.md` | The filter's rules. Written and changed only by Chethan (v1.4). |
 | `JS3_PROMPT.md` | Build instructions |
 | `collector/` | `fetch.py`, `policy.py` copied unchanged from JS2; `collect.py` fetches each board once |
 | `config/boards.json` | The three boards (Greenhouse with `?content=true`) |
@@ -46,7 +46,7 @@ From this folder (`fall-2026/chethan-t/js3-filter-tool-score/`) unless noted:
 
 ```bash
 # tests (no network, no Claude)
-python3 -m pytest -q                          # 80 passed
+python3 -m pytest -q                          # 88 passed
 
 # collect (network: boards-api.greenhouse.io, api.lever.co only)
 python3 -m collector.collect                  # writes jobs/raw/<board>-<stamp>.json
@@ -84,13 +84,15 @@ node scripts/conformance.mjs fall-2026/chethan-t/js3-filter-tool-score/results.j
 | Step | Result | Commit |
 |---|---|---|
 | Collection, 2026-11-26T03:43:43Z | All 3 boards HTTP 200: ATLAS SP 0, HubSpot 141, Analytic Partners 22 postings | `3172a3e` |
-| Filter v1.1 / v1.2 / v1.3 | 0 relevant, 163 rejected, 0 cannot tell, each time. v1.3 changed one posting's failed checks. | `2307ae0`, `601f697`, `e985c2b` |
-| Tests | 80 passed | `47e137a`, `449b4de` |
-| Audit | 31 rows, 31 agree | `2461157`, `c98e085` |
+| Filter v1.1 / v1.2 / v1.3 / v1.4 | 0 relevant, 163 rejected, 0 cannot tell, each time. v1.3 changed one posting's failed checks. v1.4 (REST narrowed) made 13 "rest" postings also fail check 6. | `2307ae0`, `601f697`, `e985c2b`, `02b870a` |
+| Tests | 88 passed | `a1816e8`, `089974d`, `02b870a` |
+| Audit | 31 rows, 31 agree (drawn and judged under v1.3, kept as drawn) | `2461157`, `c98e085` |
 | Labels | 40 rows: 39 not relevant, 1 relevant (heldout). 8112940 corrected to not relevant. | `2461157`, `5db26d4` |
-| Scorer | 6 configurations on 20 heldout postings; 80 Claude calls, 0 errors | `de80c58`, `3d332eb`, `428e429` |
-| Server | Real Claude Code session: 2 tool calls, unedited transcript | `449b4de`, `0acb63c` |
-| Evaluation | JS3 server and fetch 2026.11.18, same driver | `0d948a1` |
+| Shortlist | Empty (0 kept); method on 3 closest rejects picked under v1.3; 21 claim labels reviewed and accepted by Chethan, Nov 26 2026 | `2e0d243` |
+| Scorer | 6 configurations on 20 heldout postings; 80 Claude calls, 0 errors. Chethan kept the inherited baseline (B0); C2 inconclusive. | `de80c58`, `3d332eb`, `428e429`, `ed9e26b` |
+| Server | Real Claude Code sessions: 0.1.0 (2 calls) and, after the bad-arguments fix, 0.1.1 (3 calls). Transcripts unedited. | `449b4de`, `0acb63c`, `089974d`, `53bcafa` |
+| Evaluation | JS3 server and fetch 2026.11.18, same driver; trust decisions by Chethan | `0d948a1`, `b56d84a`, `3557c46` |
+| Sign-off | Signed by Chethan | (this push) |
 
 Not run: the collector's retry path (there is none), the fetch server's default
 (Node.js) configuration, any scoring of the 143 postings outside the heldout split.

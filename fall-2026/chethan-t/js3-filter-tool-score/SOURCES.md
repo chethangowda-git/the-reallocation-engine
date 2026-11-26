@@ -23,7 +23,7 @@ being named, and sources that were *not* used are not listed as if they were.
 
 | Source | Commit |
 |---|---|
-| `FILTER.md`: v1 `c1f457f`, v1.1 `80aff12`, v1.2 `01393c9`, v1.3 `d1647e4` | each committed alone |
+| `FILTER.md`: v1 `c1f457f`, v1.1 `80aff12`, v1.2 `01393c9`, v1.3 `d1647e4`, v1.4 `4ef2b80` | each committed alone |
 | `JS3_PROMPT.md` (build instructions) | `d3dac38` |
 | Audit verdicts and relevance labels (`audit/audit_sheet.csv`, `labels/label_sheet.csv`) | `2461157` |
 

@@ -212,9 +212,12 @@ on v1.3). `filter.py` `a1816e8` (88 pass). Re-run `02b870a`. Tests:
   counts as two topic words. That affects ranking only, and with 0 kept nothing is ranked.
 - **No score changed.** The scorer does not read check 6, and C4's gate reads only the
   verdict. `metrics.json` recomputed identically. The tool server's B0 scores are the same.
-- **Downstream, not updated (Chethan's call):**
-  - `shortlist/SHORTLIST.md` chose its 3 closest rejects under v1.3. Under v1.4 the third
-    would be 7988079 (Staff Analytics Engineer), not 5986171, which now fails three checks.
-    5986171 still illustrates the relevance-is-not-entailment case as it was under v1.3.
-  - The audit sheet's `matched_words` for 5986358 and 5986981 still show the v1.3
-    values ("check 6: REST").
+- **Downstream, kept at v1.3 by Chethan's decision (2026-11-26):**
+  - `shortlist/SHORTLIST.md` stays at v1.3, with a line saying so. Under v1.4 its third
+    closest reject would be 7988079 (Staff Analytics Engineer), not 5986171, which now
+    fails three checks. 5986171 still shows the relevance-is-not-entailment case as v1.3 did.
+  - **The audit sheet stays as drawn.** Two rows keep their v1.3 `matched_words` value
+    "check 6: REST": **5986358** (Senior Account Executive, Mid Market - Hebrew speaking)
+    and **5986981** (Small Business Account Executive - DACH). Under v1.4 neither matches
+    check 6, so both would read failed checks "1 role; 4 location; 6 topic" with no check-6
+    word. Chethan's verdicts on both (agree) were made on the v1.3 values and are unchanged.

@@ -18,12 +18,13 @@ rule "say *I cannot tell* when the posting is silent" is also only as good as th
 phrase list behind it. In an earlier version of the filter, a posting that refused
 sponsorship got "I cannot tell" instead of "contradicted".
 
-**Labels: drafted by Claude, reviewed by Chethan.** Review status: *pending*.
-Chethan confirms or changes each label.
+**Labels: drafted by Claude, reviewed by Chethan, Nov 26 2026.** Chethan reviewed all
+21 claim labels and accepted them.
 
 ## Record
 
 - Filter: FILTER.md v1.3; results in `results.json` (0 kept, 163 rejected, 0 cannot tell)
+- The 3 rejects were picked under FILTER.md v1.3, and the "week of rest" case below is what v1.3 did. v1.4 no longer matches "rest" (see `audit/RULE_CHANGES.md`).
 - How the 3 were chosen: fewest failed checks, then more distinct topic words (each word counted once, the W3-correct count), then board and id. No hand-picking.
 - Persona: Arjun Mehta (fictional), about 3 years of frontend-focused software engineering (Angular, TypeScript); needs visa sponsorship and an E-Verify employer.
 - Label sources: rows marked **[rule]** come from `filter.label_claim` (FILTER.md section 2 phrase lists, deterministic). Rows marked **[judgment]** are Claude's reading of the posting: model judgments, not records.
