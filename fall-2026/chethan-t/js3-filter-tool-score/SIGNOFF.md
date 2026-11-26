@@ -9,7 +9,7 @@ either signs or withholds his signature.
 
 The short version: the filter does what its written rules say, and the tests prove
 they would catch the named wrong versions. But the filter kept none of the 163
-postings, and the scorer was measured on only 2 relevant examples. So this work shows
+postings, and the scorer was measured on only 1 relevant example. So this work shows
 the machinery is built and honest about its limits. It does not show that it finds
 good jobs.
 
@@ -79,8 +79,8 @@ Beyond the tests:
 
 ## Not claiming
 
-- That the filter finds jobs worth Arjun's time. It kept 0 of 163, and Chethan labeled 2 rejected postings relevant (`audit/AUDIT.md`).
-- That any scorer configuration is better than another. With 2 relevant heldout postings, the one improvement (C2) is a single posting moving by about the size of the noise.
+- That the filter finds jobs worth Arjun's time. It kept 0 of 163, and Chethan labeled 1 rejected posting relevant (`audit/AUDIT.md`).
+- That any scorer configuration is better than another. With 1 relevant heldout posting, the one improvement (C2, "all 20 right") is a single posting moving by about the size of the noise.
 - That the scorer was fitted or trained on Chethan's labels. Nothing was fitted, and the dev split has no relevant posting.
 - That the server fully implements the protocol versions it agrees to. It reports bad arguments as -32602, where the 2025-11-25 spec puts them under `isError` results, and `test_bad_tool_calls_are_invalid_params` currently locks that behavior in. It also does not enforce the handshake.
 - That the fetch server is safe in configurations other than the ones tested.
@@ -103,7 +103,9 @@ check that a title says "software engineer". Claude can check that a sentence sa
 "5+ years". Neither can know what this job search is for: which trade-offs between
 seniority, location, sponsorship risk, and interest are worth an application, and
 what an application costs. The data shows the gap. Chethan's labels marked as
-relevant two postings that the rules rejected and that Claude scored low (fit 0.01–0.30).
+relevant a posting that the rules rejected and that Claude scored low: 8208410, fit
+0.12–0.30. The judgment also cuts the other way: he corrected his own label on
+8112940 after checking it against Arjun's rules. That correction was his to make.
 Whether a posting is useful is an experiential judgment about his own goals. It
 is not a conformance check, so a machine that passes every test still cannot make it.
 

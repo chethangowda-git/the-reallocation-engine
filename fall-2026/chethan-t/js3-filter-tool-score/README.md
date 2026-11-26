@@ -12,8 +12,8 @@ Claude Code, or any compatible client, ask for a posting's verdict and score.
 
 What happened: of 163 postings collected on 26 November 2026, the filter kept 0.
 Chethan's hand check agreed with all 31 rejects he audited. His relevance labels,
-though, marked 2 rejected postings as relevant, so the filter is stricter than his
-own judgment. The scorer could be measured only on those 2 relevant examples, so its
+though, marked 1 rejected posting as relevant, so the filter is stricter than his
+own judgment. The scorer could be measured only on that 1 relevant example, so its
 results are hints, not findings. Everything below says exactly what ran.
 
 ## Run record
@@ -87,7 +87,7 @@ node scripts/conformance.mjs fall-2026/chethan-t/js3-filter-tool-score/results.j
 | Filter v1.1 / v1.2 / v1.3 | 0 relevant, 163 rejected, 0 cannot tell, each time. v1.3 changed one posting's failed checks. | `2307ae0`, `601f697`, `e985c2b` |
 | Tests | 80 passed | `47e137a`, `449b4de` |
 | Audit | 31 rows, 31 agree | `2461157`, `c98e085` |
-| Labels | 40 rows: 38 not relevant, 2 relevant (both heldout) | `2461157` |
+| Labels | 40 rows: 39 not relevant, 1 relevant (heldout). 8112940 corrected to not relevant. | `2461157`, `5db26d4` |
 | Scorer | 6 configurations on 20 heldout postings; 80 Claude calls, 0 errors | `de80c58`, `3d332eb`, `428e429` |
 | Server | Real Claude Code session: 2 tool calls, unedited transcript | `449b4de`, `0acb63c` |
 | Evaluation | JS3 server and fetch 2026.11.18, same driver | `0d948a1` |

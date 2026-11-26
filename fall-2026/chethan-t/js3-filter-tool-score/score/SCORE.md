@@ -12,19 +12,20 @@ its inputs: whether the posting says it sponsors visas, and one judgment from Cl
 of how well the job fits Arjun. No number was fitted to Chethan's labels, because
 the development half of the labels has no relevant posting to fit on.
 
-The measurements are honest but thin. The test set has 20 postings and only 2 that
-Chethan judged relevant, so every result moves in steps of one posting. One change,
-telling Claude the filter's result, removed the only false alarm. That rests on one
-posting moving across a threshold by a margin no bigger than the run-to-run noise.
-Two other changes made the scorer find nothing, for structural reasons that do not
-depend on noise.
+The measurements are honest but thin. The test set has 20 postings and only 1 that
+Chethan judged relevant, so every result is a matter of one or two postings. One
+change, telling Claude the filter's result, removed the only false alarm and got all
+20 right. That rests on one posting moving across a threshold by a margin no bigger
+than the run-to-run noise. With a single relevant posting, a perfect score is not
+evidence of a good scorer. Two other changes made the scorer miss that one relevant
+posting, for structural reasons that do not depend on noise.
 
 ## Record
 
 - Scorer: `scripts/score/role-scorer.mjs` (repo root), the Bayesian Role Scorer, book Ch.11. **Inherited, run unchanged through its CLI.**
 - JS3 glue: `score/score.py`. All configurations were committed in `de80c58` **before any run**. Runs: `3d332eb`.
 - Claude: `claude -p`, model `claude-sonnet-5-5`, run from a neutral folder outside the repo (`$TMPDIR/js3-neutral`) with `--tools ""`, `--strict-mcp-config`, `--setting-sources project`, `--disable-slash-commands`, `--no-session-persistence`, `--json-schema`. No API key. 80 calls, 0 errors, about $0.80 at list price.
-- Labels: `labels/label_sheet.csv` (Chethan, `2461157`). **Measured on the heldout split only.**
+- Labels: `labels/label_sheet.csv` (Chethan, `2461157`; 8112940 corrected to not_relevant in `5db26d4`). **Measured on the heldout split only.** `metrics.json` was recomputed from the same runs after the correction; no Claude call was repeated.
 - Persona: `score/profile.arjun.json` (fictional).
 
 ## How a posting is scored
@@ -102,15 +103,20 @@ matched words. The output schema is `{"fit": number 0..1, "reason": string}`.
 | Split | Postings | relevant | not_relevant |
 |---|---|---|---|
 | dev | 20 | **0** | 20 |
-| heldout | 20 | **2** (8208410 Senior AI Engineer, 8112940 Principal Software Engineer) | 18 |
+| heldout | 20 | **1** (8208410 Senior AI Engineer) | 19 |
+
+Correction: 8112940 (Principal Software Engineer, Flex - Dublin, Ireland) was first
+labeled relevant. Chethan changed it to not_relevant because it fails Arjun's
+US-only and seniority rules (`5db26d4`). Every scorer configuration had predicted
+it Skip, so it moved from a false negative to a true negative in each row below.
 
 **What this makes meaningless:**
 
-- **Accuracy.** Predicting "not relevant" for everything scores 18/20 = **90%**, so an
-  accuracy of 90% says nothing, and 95% is one posting better than doing nothing.
-- **Recall.** With 2 positives it can only be 0%, 50%, or 100%. It is a count, not a rate.
+- **Accuracy.** Predicting "not relevant" for everything scores 19/20 = **95%**, so an
+  accuracy of 95% says nothing, and 100% is one posting better than doing nothing.
+- **Recall.** With 1 positive it can only be 0% or 100%: whether one posting was found.
 - **Precision.** It rests on at most 2 predicted positives, and is undefined when nothing is predicted relevant.
-- **Any interval, AUC, or "improvement in %".** None is reported: with 2 positives they would be noise presented as precision.
+- **Any interval, AUC, or "improvement in %".** None is reported: with 1 positive they would be noise presented as precision.
 
 So the results are given as confusion-matrix **counts**, with the postings named.
 
@@ -121,12 +127,12 @@ Claude answers, so they make no new calls.
 
 | Config | Change from the row above | TP | FP | FN | TN | What moved |
 |---|---|---|---|---|---|---|
-| B0 | baseline: prompt P1, posting text, no filter gate, relevant = Apply or Consider | 1 | 1 | 1 | 17 | TP 8208410 (fit 0.12, composite 0.211, Consider). FN 8112940 (fit 0.01, 0.178, Skip). FP 9bab7461 Support Business Analyst (fit 0.20, 0.235, Consider). |
-| B0-repeat | **none**: identical rerun, to measure noise | 1 | 1 | 1 | 17 | Same predictions. 2 of 20 fits changed (8208410 0.12 → 0.15; 8385611 0.01 → 0.02). |
-| C1 | **prompt** P1 → P2 | 1 | 1 | 1 | 17 | Same predictions. 8 fits moved: 8208410 0.12 → 0.30; 9bab7461 0.20 → 0.10 (composite 0.205, still Consider). |
-| C2 | **context**: also give Claude the filter's result | 1 | **0** | 1 | **18** | 9bab7461 fit 0.10 → 0.05, composite 0.205 → 0.19, which crosses the 0.20 floor → Skip. |
-| C3 | **setting**: relevant = Apply only | **0** | 0 | **2** | 18 | 8208410 drops (Consider is no longer enough). |
-| C4 | **filter file**: FILTER.md v1.3 as a hard gate | 0 | 0 | 2 | 18 | No change from C3. All 20 heldout postings are filter-rejected → Skip. |
+| B0 | baseline: prompt P1, posting text, no filter gate, relevant = Apply or Consider | 1 | 1 | 0 | 18 | TP 8208410 (fit 0.12, composite 0.211, Consider). FP 9bab7461 Support Business Analyst (fit 0.20, 0.235, Consider). 8112940 (fit 0.01, 0.178, Skip) is a true negative. |
+| B0-repeat | **none**: identical rerun, to measure noise | 1 | 1 | 0 | 18 | Same predictions. 2 of 20 fits changed (8208410 0.12 → 0.15; 8385611 0.01 → 0.02). |
+| C1 | **prompt** P1 → P2 | 1 | 1 | 0 | 18 | Same predictions. 8 fits moved: 8208410 0.12 → 0.30; 9bab7461 0.20 → 0.10 (composite 0.205, still Consider). |
+| C2 | **context**: also give Claude the filter's result | 1 | **0** | 0 | **19** | 9bab7461 fit 0.10 → 0.05, composite 0.205 → 0.19, which crosses the 0.20 floor → Skip. All 20 right. |
+| C3 | **setting**: relevant = Apply only | **0** | 0 | **1** | 19 | 8208410 drops (Consider is no longer enough). |
+| C4 | **filter file**: FILTER.md v1.3 as a hard gate | 0 | 0 | 1 | 19 | No change from C3. All 20 heldout postings are filter-rejected → Skip. |
 
 **What each result can and cannot carry:**
 
@@ -138,15 +144,16 @@ Claude answers, so they make no new calls.
   The scorer's thresholds absorbed it.
 - **C2 (context).** It removed the false alarm, but through **one posting moving 0.05,
   and crossing the floor by 0.01**. That is barely more than the noise seen in
-  B0-repeat. It is a hint, not a result. Telling Claude the filter's verdict may also
+  B0-repeat. It is a hint, not a result. "All 20 right" means one relevant posting found
+  and 19 others left out; that is not a measured accuracy. Telling Claude the filter's verdict may also
   make it defer to the filter instead of judging, which would make the two signals
   less independent. These numbers cannot tell those apart.
 - **C3 (setting).** Structural, not noise. None of the heldout postings states
   sponsorship, so each gets the "unknown" tier. The inherited scorer treats "unknown"
   as a soft spot and caps such a posting at Consider. **Apply is unreachable here**,
   so "Apply only" finds nothing, whatever Claude says.
-- **C4 (filter file).** Structural. The filter rejects all 163 postings, including both
-  that Chethan labeled relevant, so a filter gate zeroes the scorer completely.
+- **C4 (filter file).** Structural. The filter rejects all 163 postings, including the
+  one Chethan labeled relevant, so a filter gate zeroes the scorer completely.
 
 Also visible: sponsorship "unknown" alone contributes 0.5 × 0.35 = **0.175**, just
 under the 0.20 Consider floor. So any fit ≥ 0.083 tips a posting into Consider. The

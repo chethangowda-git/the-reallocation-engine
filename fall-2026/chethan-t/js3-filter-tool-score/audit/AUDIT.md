@@ -9,9 +9,9 @@ matches words for the wrong reason.
 
 Zero disagreements in 31 does not mean the filter never wrongly rejects. With a
 sample this size, the honest statement is that the true rate of wrong rejections
-is probably below about 1 in 10. A second sample tells a less comfortable story. In
-Chethan's separate relevance labels, 2 of 40 rejected postings were judged relevant
-to the persona, and neither of them was in the audit sample. The filter also has
+is probably below about 1 in 10. A second sample found one miss. In Chethan's
+separate relevance labels, 1 of 40 rejected postings was judged relevant to the
+persona, and it was not in the audit sample. The filter also has
 three "false friends", words that match for the wrong reason: "REST" matching the
 everyday word "rest", "Python" matching data-science and analytics roles, and
 "engineer" matching sales-engineer titles if it were ever allowed alone.
@@ -49,23 +49,28 @@ in audited rows but did not change the verdict, because other checks had already
 failed. And 30 rejects say nothing about the kept side: with 0 kept, there was no
 kept sample at all, so how often the filter wrongly *keeps* a posting is untested.
 
-### A second sample disagrees
+### A second sample finds one miss
 
 Chethan's relevance labels (`labels/label_sheet.csv`, 40 postings, all rejected by
-the filter) mark **2 as relevant**. That is 5.0%, with a Wilson 95% interval of 1.4% – 16.5%.
+the filter) mark **1 as relevant**. That is 2.5%, with a Wilson 95% interval of 0.4% – 12.9%.
 
 | Posting | Title | Location | Filter: failed checks |
 |---|---|---|---|
 | 8208410 | Senior AI Engineer | Remote - USA | 1 role (no listed role phrase in the title); 3 experience (smallest stated years: 5) |
-| 8112940 | Principal Software Engineer | Flex - Dublin, Ireland | 2 seniority ("Principal"); 4 location (not a US place); 6 topic (no topic word) |
 
-Neither posting is in the audit sample, so the 0-error audit and the label sheet do
-not contradict each other row by row. They do disagree about the population: 0 of
-31 against 2 of 40. The two sheets may have been answering different questions.
-"Did the filter apply its rules correctly?" and "is this posting worth Arjun's
-time?" are not the same thing. Which question each sheet answered is Chethan's to
-say. One point to confirm: the label on 8112940 conflicts with the reason FILTER.md
-gives for check 4 ("Arjun can only work in the US on OPT").
+This posting is not in the audit sample. The two samples do not contradict each
+other: 0 of 31 and 1 of 40 are both consistent with a wrong-rejection rate of a few
+percent. But the label sheet does contain a reject that Chethan judges worth Arjun's
+time, which the audit sample happened to miss. The two sheets may also have been
+answering different questions. "Did the filter apply its rules correctly?" and "is
+this posting worth Arjun's time?" are not the same thing. Which question each sheet
+answered is Chethan's to say.
+
+**Correction (2026-11-26, commit `5db26d4`).** Chethan first labeled 8112940
+(Principal Software Engineer, Flex - Dublin, Ireland) *relevant*, then changed it to
+*not_relevant*: "It's Dublin and Principal level, so it fails Arjun's US-only and
+seniority rules, and my label was wrong." The figures above use the corrected label.
+Before the correction they read 2 of 40 (5.0%, 1.4% – 16.5%).
 
 ## False friends
 
