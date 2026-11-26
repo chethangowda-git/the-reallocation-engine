@@ -226,6 +226,43 @@ def test_latest_raw_file_is_used_and_lookalike_board_names_ignored(tmp_path):
     assert report["not_collected"] == ["atlassp not collected"]  # atlassp has no file of its own
 
 
+# ================================================================== v1.4 REST
+def topic_matched(desc):
+    return check(flt.evaluate(posting(description=desc)), 6)["matched"]
+
+
+@pytest.mark.parametrize("desc,matched", [
+    ("You will design REST APIs for our platform.", ["REST APIs"]),    # plural matches
+    ("We build a REST API in Go.", ["REST API"]),                      # singular matches
+    ("Build RESTful services.", ["RESTful"]),                          # RESTful matches
+    ('An additional "week of rest" in August.', []),                   # the word "rest" does not
+    ("Enjoy a restful weekend retreat.", []),                          # the adjective does not
+])
+def test_check6_rest_v14(desc, matched):
+    assert topic_matched(desc) == matched
+
+
+def rest_holds():
+    return (topic_matched("You will design REST APIs for our platform.") == ["REST APIs"]
+            and topic_matched('An additional "week of rest" in August.') == []
+            and topic_matched("Enjoy a restful weekend retreat.") == []
+            and topic_matched("Build RESTful services.") == ["RESTful"])
+
+
+def test_rest_v14_holds():
+    assert rest_holds()
+
+
+def test_v13_bare_rest_version_is_caught(monkeypatch):
+    monkeypatch.setattr(flt, "TOPIC_WORDS", wrong.TOPIC_WORDS_V13)
+    assert not rest_holds()
+
+
+def test_case_insensitive_restful_version_is_caught(monkeypatch):
+    monkeypatch.setattr(flt, "CASE_SENSITIVE_WORDS", frozenset())
+    assert not rest_holds()
+
+
 # ================================================================== HTML stripping
 def html_holds():
     gh = flt.normalize(gh_job(1, content="&lt;div class=&quot;ui-panel&quot;&gt;Sales &amp;amp; growth&lt;/div&gt;"),

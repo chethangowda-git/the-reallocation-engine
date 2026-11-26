@@ -68,6 +68,11 @@ AUTH_PHRASES_V12 = ["unable to sponsor", "will not sponsor", "not able to sponso
                     "without sponsorship", "U.S. citizen", "US citizenship", "security clearance"]
 
 
+# FILTER.md v1.3 topic words: bare "REST", which matches the word "rest".
+TOPIC_WORDS_V13 = ["Angular", "TypeScript", "JavaScript", "React", "frontend", "Node.js", "Python",
+                   "FastAPI", "PostgreSQL", "REST", "UI"]
+
+
 # W3 — ranking counts every repeat of a topic word.
 def topic_score_counts_repeats(result):
     return sum(result["topic_counts"].values())
