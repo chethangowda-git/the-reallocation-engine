@@ -44,7 +44,7 @@
 - That the fetch server is safe beyond what was tested. I trust it for public pages with the allowlist on.
 - That I wrote or independently verified the tests. Claude wrote them.
 
-**Signed or withheld:** ____________ (name, date)
+**Signed or withheld:** Chethan Gowda nov 25 2026 (name, date)
 
 ## Driver's seat
 
