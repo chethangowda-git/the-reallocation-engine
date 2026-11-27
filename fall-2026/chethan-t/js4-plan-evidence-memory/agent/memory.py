@@ -63,8 +63,9 @@ def _check_write(path):
 
 @contextmanager
 def _locked(state_dir):
-    Path(state_dir).mkdir(parents=True, exist_ok=True)
     lock = _paths(state_dir)[3]
+    _check_write(lock)                        # refuse BEFORE creating any folder or file
+    Path(state_dir).mkdir(parents=True, exist_ok=True)
     with open(lock, "a") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
         try:

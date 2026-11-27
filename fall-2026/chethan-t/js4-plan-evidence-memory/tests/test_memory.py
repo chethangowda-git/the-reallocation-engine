@@ -143,3 +143,13 @@ def test_second_conflict_after_merge_is_refused(tmp_path):
     assert "lever:analyticpartners:x" not in final["postings"]
     assert [r["result"] for r in memory.read_log(tmp_path)
             if r["writer"] == "B" and r["attempt"] == "save"] == ["rejected", "rejected"]
+
+
+def test_blocked_folder_is_refused_before_anything_is_created(tmp_path, monkeypatch):
+    """Found 2026-11-27: a load into a non-writable folder created folders and a lock file, then was refused."""
+    from agent import policy
+    monkeypatch.setattr(policy, "ROOT", tmp_path)
+    target = tmp_path / "evidence" / "demo" / "state"
+    with pytest.raises(PermissionError):
+        memory.load(target, writer="t", now=T0)
+    assert not (tmp_path / "evidence").exists()
