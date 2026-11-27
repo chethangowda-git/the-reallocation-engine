@@ -46,6 +46,16 @@ def test_pay_check_passes_a_real_range():
     assert r["result"] == "pass"
 
 
+def test_pay_currency_is_read_from_the_sentence_and_non_usd_is_cannot_tell():
+    """Found on the offline run of Nov 26 data: CAD ranges were labelled USD and passed."""
+    for text, cur in [("Compensation: $139,300—$139,300 CAD", "CAD"), ("💰 Base salary: CA$ 50,600 annually", "CAD"),
+                      ("The salary range is $120,000—$154,000 USD", "USD"), ("Base pay: $120,000 - $150,000 per year", "USD (assumed)")]:
+        c = claims.pay_claim("greenhouse", {}, text)
+        assert c["value"]["currency"] == cur, text
+        r = checks.check_pay(c, "greenhouse", {}, text)
+        assert r["result"] == ("cannot_tell" if cur == "CAD" else "pass"), (text, r)
+
+
 def test_pay_check_compares_salary_range_with_text():
     job = {"salaryRange": {"min": 97000, "max": 130000, "currency": "USD", "interval": "per-year-salary"}}
     agree = "Pay: $97,000 to $130,000."
