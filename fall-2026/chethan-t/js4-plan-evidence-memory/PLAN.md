@@ -69,4 +69,24 @@ Prediction: lost update. Both watchers read version N; the second write would si
 
 (Filled in after the review. Changes are logged below, not edited into the sections above.)
 
+Counterexample B (review #32): a board that answers "200, no jobs" would mark every remembered posting from that board gone, and every edge in v1 would still pass (an empty list has no posting missing an id; 0 in = 0 out). The report could then present one of them as the required "posting memory lists as live that is gone", which would be false. This is not hypothetical in shape: ATLAS SP already returns HTTP 200 with 0 jobs (`meta.total: 0`, Nov 26 fetch).
+
+Fix: an empty board means "not confirmed", never "gone". A posting is gone only after its own check says so (its per-posting board API call answers 404). Absence from a list is never enough.
+
 ## Change log
+
+### v1.1 (Nov 27, after review)
+
+Sections 1–9 are not edited. These changes override them where they differ.
+
+- **Saves (#1, #2, #3, #19, #20):** each watcher re-reads the version right before saving. If it changed since the watcher read it, the watcher reloads and merges once. Every saved version is kept in `state/versions/`. Every write attempt, accepted or rejected, is logged.
+- **First run (#5):** the first run creates the state file at version 0.
+- **Liveness (X1, #9):** each posting is checked through the board API on the already-allowed hosts (Greenhouse job by id on `boards-api.greenhouse.io`, Lever posting by id on `api.lever.co`), not by re-fetching the posting URL, which those hosts' allow-list blocks.
+- **Remembered postings (#9):** every remembered posting is re-checked each run, including ones missing from today's list, so "fresh is not true" can show.
+- **Step 3 (#7):** step 3 calls `claude -p` through the JS3 scorer, so it is not "local only". Its permission is: local, plus `claude -p` within the Claude budget.
+- **Step 4 (#6, #8):** step 4 gets memory as an input. A summary and a trace are written before step 4 checks them.
+- **Pay (#13):** Lever `salaryRange` if present; otherwise a $ amount near "salary", "pay" or "compensation"; otherwise "cannot tell".
+- **Handoffs (#16, #17):** edges compare posting ids, not just counts. An empty board is "not confirmed".
+- **Retries (#23, #24):** no retries at all. If both boards fail, stop and report, and do not save memory.
+- **Section 8 (#28):** "one failing doesn't affect the other" was overstated. The watchers are independent only in what they fetch: different platforms, companies and requests, so a Greenhouse failure does not stop the Lever watcher and the reverse. They share one process, one request budget, one state file and one machine, so a crash, a spent budget or a broken state file affects both. Watcher A also holds both Greenhouse boards, so one Greenhouse API change takes out all of watcher A. Corrected statement: *independent in source at the platform level only; shared in process, budget, memory and machine; not independent in judgment (same filter code).*
+- **Thanksgiving (#29):** if the Nov 28 diff is empty, that stays as the honest result. A separate comparison against the Nov 26 data is added, labeled SEEDED.
