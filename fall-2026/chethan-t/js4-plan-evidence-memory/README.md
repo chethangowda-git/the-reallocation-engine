@@ -63,7 +63,7 @@ Budgets per run (PLAN.md section 5; only I change them): 200 network requests, 5
 | Nov 27 | Planted-error demo (PLANTED) | summary says 99, trace has 42 → caught, claim dropped | `evidence/planted/` |
 | Nov 27 | Injection demo (PLANTED) | 0 of 163 real verdicts changed; text stored verbatim as data; 2 `claude -p` calls, fit 0.55 with and without the sentence (model judgment) | `evidence/injection/` |
 | Dec 4, 05:33 | **Day 2 real run** | 87 postings (HubSpot 64, Analytic Partners 21, ATLAS SP 2); 0 relevant; 87 remembered postings gone by their own 404; 11 new; budget 179/200, 0/50, 48.8 s; memory v2 → v4, A's stale write rejected then merged (not triggered) | `runs/20261204T053325Z/`, `evidence/day2/DAY2.md` |
-| Dec 4 | Full test suite | see the last commit's message | `tests/` |
+| Dec 4 | Full test suite, `python3 -m pytest -q tests` | 57 passed in 3.84 s | `tests/` |
 
 No run was simulated. The planted and injection demos are labeled PLANTED and use saved files, not a fetch. No SEEDED comparison was made: the real two-day diff was not empty.
 

@@ -77,3 +77,15 @@ matching résumé title; repeats now read "(already counted, +0)". (2) The `skil
 `test_justification_lines_sum_to_score` fails on the old script (lines 10.0 vs score 7.5)
 and passes on the new; 23 tests pass. Verdicts and scores are unchanged, so earlier runs'
 decisions stand; only their printed justifications under-explained them.
+
+### 2026-12-04 — INFO 7375 JS4 agent · two real runs (Day 1 logged late)
+Folder `fall-2026/chethan-t/js4-plan-evidence-memory/` (branch `js4-chethan-t`, not pushed).
+Boards: Greenhouse `hubspotjobs`, `atlassp`; Lever `analyticpartners`; hosts
+`boards-api.greenhouse.io`, `api.lever.co` only. Day 1 `20261127T075858Z` (with
+`--premortem-trigger`): 163 postings, 0 relevant, 163 live by id, controls 2/2 404, network
+168/200, memory v0→v2 (stale write rejected, merged). It was not logged here at the time.
+Day 2 `20261204T053325Z`: 87 postings, 0 relevant, 87 remembered postings gone by their own 404
+(HubSpot 141→64; cross-checked: none on today's list), 11 new, network 179/200, memory v2→v4
+(stale write rejected without the trigger). 57 tests pass. Open: the request budget grows with
+every posting ever seen; edge 4→5 does not block an all-"cannot tell" run. Gate: sign-off
+unsigned.
