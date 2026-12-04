@@ -1,6 +1,6 @@
 # PLAN.md — Job-Search Agent 4
 
-Version: v1 (written before any JS4 run)
+Version: v1.2 (see change log)
 Started from: my JS3 agent (filter.py v1.4, branch js3-chethan-t) and the Reallocation Engine's liveness check and run recipes.
 Reviewer: Claude, in a fresh `claude -p` session, as first reviewer. I verify each criticism myself.
 
@@ -90,3 +90,17 @@ Sections 1–9 are not edited. These changes override them where they differ.
 - **Retries (#23, #24):** no retries at all. If both boards fail, stop and report, and do not save memory.
 - **Section 8 (#28):** "one failing doesn't affect the other" was overstated. The watchers are independent only in what they fetch: different platforms, companies and requests, so a Greenhouse failure does not stop the Lever watcher and the reverse. They share one process, one request budget, one state file and one machine, so a crash, a spent budget or a broken state file affects both. Watcher A also holds both Greenhouse boards, so one Greenhouse API change takes out all of watcher A. Corrected statement: *independent in source at the platform level only; shared in process, budget, memory and machine; not independent in judgment (same filter code).*
 - **Thanksgiving (#29):** if the Nov 28 diff is empty, that stays as the honest result. A separate comparison against the Nov 26 data is added, labeled SEEDED.
+
+### v1.2 (Dec 4)
+
+Sections 1–9 are still not edited. Only the header line changed: it read "Version: v1 (written before any JS4 run)". v1 was written before any run (commit d90eb17); the header now points here.
+
+- **Pay currency (CAD), added Nov 27 before the Day 1 run, recorded here late.** The v1.1 pay rule says "a $ amount", so a `$` was read as US dollars. An offline end-to-end run on the Nov 26 data showed two HubSpot postings whose ranges were in CAD ("$139,300—$139,300 CAD", "CA$ 50,600") labeled USD, and the pay check passed them as plausible US salaries. Review #13 had warned about currency; v1.1 did not act on it. Rule now: the currency is read from the same sentence (CAD / CA$ / C$, AUD / A$ / AU$, SGD / S$, NZD / NZ$, USD / US$); a bare `$` with no code is "USD (assumed)"; pounds and euros are not recognized; the pay check judges plausibility for USD only, so a non-USD amount is "cannot tell", never pass. Test first, then fix: `test_pay_currency_is_read_from_the_sentence_and_non_usd_is_cannot_tell`, in commit af6b537 (`agent/claims.py`, `agent/checks.py`). Day 1: 4 HubSpot postings in CAD came back "cannot tell".
+- **Built in v1.1 but not cited until now:**
+  - **#3 lock:** every read-compare-write on `state/seen.json` runs under an exclusive `flock` on `state/.lock`, so two concurrent saves cannot both pass the version check (`agent/memory.py`). Tests: `test_both_read_N_second_write_rejected_then_merged_once`, `test_second_conflict_after_merge_is_refused`.
+  - **#14 matrix columns:** `evidence/MATRIX.md` has the brief's columns: claim, producer, check, failure it catches, why it fails differently, whether it ran on Day 1, and the result.
+  - **#15 planted error:** the planted case is made by a named step (`python3 -m agent.demos planted <run_id>`), labeled PLANTED in its files, and kept in `evidence/planted/`, never in `runs/`. "Summary numbers" means the summary fields recounted from `trace.jsonl` (six fields: postings, relevant, rejected, cannot tell, new, postings per board). Tests: `test_planted_99_in_claim_42_in_trace_is_caught`, `test_recount_counts_each_field`.
+  - **#18 quotes:** a quote passes only if it is an exact substring of the posting text re-read from the raw file on disk (`agent/checks.py`, `agent/run.py`). Built only in part: edge 4→5 does **not** fail when every claim is "cannot tell". The report shows pass / fail / cannot-tell counts per claim so a reader can see it.
+  - **#21 provenance:** every remembered fact carries board, URL and fetch time (`agent/records.py`). Edge 5→6 fails if any saved record is missing one. Test: `test_every_fact_has_board_url_and_fetch_time`.
+  - **#26 injection:** all posting text is data, not only text that "looks like instructions". Tests: `test_injection_in_title_does_not_make_a_posting_relevant`, `test_injection_does_not_change_other_postings`, `test_injection_text_is_stored_verbatim_as_a_string`. Demo: `evidence/injection/` (PLANTED).
+- **Day 2 moved from Nov 28 to Dec 4.** Work paused for a week after the Nov 27 run, and no run happened on Nov 28. The second real run is on Dec 4, so the diff covers 7 days, not 1. More postings may open or close in a week than in a day, so this diff is not a one-day result. The #29 rule still holds: an empty diff stays as the honest result, with a separate comparison against the Nov 26 data labeled SEEDED.
