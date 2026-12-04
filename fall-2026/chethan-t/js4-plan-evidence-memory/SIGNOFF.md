@@ -49,9 +49,15 @@ Not checked:  1. The tests and the code have the same author (Claude). A shared 
               3. Only the version rule was mutation-tested. The pay, liveness and quote checks were not.
               4. The model step (claude -p, JS3 scorer) never ran on a real posting: 0 postings were
                  relevant on both days. Its only use was 2 calls in the injection demo.
-              5. What a real run reports when the request budget runs out during liveness checks. The
-                 budget grows with every posting ever seen (Day 2: 179 of 200).
-              6. An all-"cannot tell" run: edge 4->5 does not block it (review #18, only half built).
+              5. Budget growth, found on Day 2, not fixed. Every remembered posting missing from the
+                 list is re-checked every run, including ones already confirmed gone, and memory
+                 never drops one: Day 2 used 179 of 200, and a run with no change would use 179 again.
+                 What a real run reports when the budget runs out during liveness checks was not
+                 tested. Future work: stop re-checking postings already confirmed gone by their own
+                 404/410 (the same run would cost 92), accepting that a mistaken 404 stays "gone".
+              6. The all-"cannot tell" gap, found on Day 2, not fixed. Edge 4->5 does not block a run
+                 in which every claim is "cannot tell" (review #18, only half built); the report shows
+                 the counts but nothing stops the run.
               7. Seven review items without a verdict: #10, #11, #30, #31, #36, #37, X2.
               8. Any OS other than macOS (memory needs fcntl).
 Not claiming: That any posting fits me: 0 were relevant on either day.
