@@ -58,8 +58,7 @@ Not checked:  1. The tests and the code have the same author (Claude). A shared 
               6. The all-"cannot tell" gap, found on Day 2, not fixed. Edge 4->5 does not block a run
                  in which every claim is "cannot tell" (review #18, only half built); the report shows
                  the counts but nothing stops the run.
-              7. Seven review items without a verdict: #10, #11, #30, #31, #36, #37, X2.
-              8. Any OS other than macOS (memory needs fcntl).
+              7. Any OS other than macOS (memory needs fcntl).
 Not claiming: That any posting fits me: 0 were relevant on either day.
               That "gone" means the job was filled or cancelled; only that the board's API returns 404 for it.
               That the Day 2 diff is a one-day result: it covers 7 days.

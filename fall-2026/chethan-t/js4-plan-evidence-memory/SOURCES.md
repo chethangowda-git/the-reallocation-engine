@@ -39,7 +39,7 @@ Raw responses are saved unchanged in `jobs/raw/`.
 |---|---|
 | PLAN.md v1, all of it, before any run | text given in `JS4_PROMPT.md`, committed `d90eb17` |
 | The review instructions (harsh review, at least one counterexample) | `JS4_PROMPT.md`, step 1 |
-| Every review verdict (accept, accept in part, reject, or left blank) | `review/REVIEW.md`, `44946cc`; `JS4_PROMPT_2.md` |
+| Every review verdict (accept, accept in part, reject); seven of them given late, on Dec 4 | `review/REVIEW.md`, `44946cc`; `JS4_PROMPT_2.md`; this Dec 4 commit |
 | The counterexample chosen to change the plan (B, the "200, no jobs" board) | `JS4_PROMPT_2.md`, PLAN.md section 10 |
 | What went into v1.1 and v1.2 | `JS4_PROMPT_2.md`, `JS4_PROMPT_3.md` |
 | The budgets, the boards, the persona | PLAN.md section 5; JS3 |
