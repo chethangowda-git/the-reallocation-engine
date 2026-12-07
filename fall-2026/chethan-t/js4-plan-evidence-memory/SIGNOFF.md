@@ -7,7 +7,7 @@ This is my sign-off for the agent. It records what was checked and how, what was
 Main points:
 - The memory rules, the liveness rules, the planted-error check and the injection handling are covered by tests and by two real runs.
 - **Claude wrote all the tests and all the code. I made the plan, the review verdicts, and the choice of counterexample.** So the tests and the code share an author, and that limits what the tests prove.
-- The signature line is deliberately blank until I have read this draft and decided.
+- I read the draft, added what I checked by hand, and signed it on Dec 6, 2026.
 
 ## Sign-off
 
@@ -39,13 +39,17 @@ How:          Claude wrote every test and all the code. The tests were committed
               (Day 1 - gone + added = Day 2 for each board; all 87 gone had HTTP 404 and none was on
               the list) by a script Claude ran on Dec 4.
               Mutation check, by Claude: removing the version rule fails 4 tests.
-              [Chethan: add here anything you checked by hand, or delete this line.]
+              By hand (Dec 6, browser): opened the job pages of 3 postings marked gone on
+              Dec 4 (HubSpot 5831802, Analytic Partners 9524884a, HubSpot 7666937) and 1 marked live
+              (HubSpot 5986119). All 4 showed the job as gone. The 3 gone ones confirm the agent's
+              404s from a different source. The live one closed after the Dec 4 run, so "live" was
+              true then but not now. 3 of 87 is a small sample.
 Not checked:  1. The tests and the code have the same author (Claude). A shared misunderstanding of
                  PLAN.md would pass its own tests. No test was written by me.
               2. "Gone" was not checked against a source outside the board's own API. The per-id 404
                  and the absence from the list both come from Greenhouse (or Lever), so a change on
-                 the vendor's side would fool both. The 87 Day 2 closures were not compared with the
-                 companies' careers pages.
+                 the vendor's side would fool both. Only 3 of the 87 Day 2 closures were compared with
+                 the job pages (by hand, Dec 6; see How); the other 84 were not.
               3. Only the version rule was mutation-tested. The pay, liveness and quote checks were not.
               4. The model step (claude -p, JS3 scorer) never ran on a real posting: 0 postings were
                  relevant on both days. Its only use was 2 calls in the injection demo.
@@ -66,7 +70,7 @@ Not claiming: That any posting fits me: 0 were relevant on either day.
               (different platforms); they share one process, budget, memory, machine and filter.
               That the fit score in the injection demo (0.55) is a check: it is a model judgment.
               That this works for any board, company or ATS other than the three watched.
-Signed or withheld: ____________ (name, date)
+Signed or withheld: Signed: Chethan Gowda GT, Dec 6 2026
 ```
 
 ## Driver's seat
