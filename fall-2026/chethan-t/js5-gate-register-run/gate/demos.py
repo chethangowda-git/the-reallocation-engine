@@ -28,7 +28,7 @@ from . import core as G
 from .check import append_jsonl, approvals_path, live_recheck, platforms
 from .evaluate import saved
 from .pause import refuse_if_paused
-from .report import commands, render_proposal
+from .report import _cut, commands, render_proposal
 
 flt = js3.filter_module()
 SIM_BY = "Claude Code demo script (SIMULATED approval, not Chethan's)"
@@ -168,7 +168,7 @@ def render_failure(r):
     by = {(x["board"], x["id"]): x for x in r["recheck_log"]}
     for x in d["postings"]:
         rc = by.get((x["board"], x["id"]), {})
-        L.append(f"| {x['board']} | {x['id']} | {x['title']} | {rc.get('api_url')} | {rc.get('http_status')} | "
+        L.append(f"| {x['board']} | {x['id']} | {_cut(x['title'])} | {rc.get('api_url')} | {rc.get('http_status')} | "
                  f"{rc.get('result')}: {rc.get('reason')} | **{x['decision']}**: {x['reasons'][0]} |")
     L += ["", "## Recovery (prepared, not approved)", "",
           f"- Proposal: `{rec['path']}` (SYNTHETIC), shortlist {[x['id'] for x in rec['shortlist']]}",

@@ -4,7 +4,7 @@
 
 This is the shortlist the job-search agent proposes from its run on 2026-12-12, waiting for Chethan's yes or no. Nothing happens until he approves it, and his approval covers exactly these postings: if any one of them changes, the approval stops counting.
 
-- **1 postings** are proposed (one review covers at most 10).
+- **1 posting** is proposed (one review covers at most 10).
 
 - 0 postings are deferred (not yet) and 0 need the school's international student office (DSO); 76 were skipped by the filter.
 

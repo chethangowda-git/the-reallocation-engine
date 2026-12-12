@@ -30,7 +30,7 @@ def render_proposal(p, path):
         L += [f"- **The shortlist is empty.** Of {p['counts']['postings']} postings, none passed every filter check "
               "with its location and sponsorship claims confirmed.", ""]
     else:
-        L += [f"- **{n} postings** are proposed (one review covers at most 10).", ""]
+        L += [f"- **{n} posting{'s' if n != 1 else ''}** {'are' if n != 1 else 'is'} proposed (one review covers at most 10).", ""]
     L += [f"- {p['counts']['deferred']} postings are deferred (not yet) and {p['counts']['escalate']} need the "
           f"school's international student office (DSO); {p['counts']['skipped']} were skipped by the filter.", "",
           "## Record", "", "| | |", "|---|---|",
