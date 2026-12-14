@@ -4,7 +4,7 @@
 
 This page checks every claim in Job-Search Agent 5's final report against the file that should prove it. A script re-reads each file and recomputes the number or fact, so a claim stands only if a record produces it. Read it before repeating any number from the report.
 
-- **21 claims are supported** by a record that gives the same value.
+- **25 claims are supported** by a record that gives the same value.
 - **3 are supported only in a narrower form** (the narrower wording is given).
 - **2 have no record** and are marked UNSUPPORTED.
 - 0 claims disagree with their record.
@@ -15,7 +15,7 @@ This page checks every claim in Job-Search Agent 5's final report against the fi
 | | |
 |---|---|
 | Command | `python3 evidence/check_claims.py` (no network) |
-| Claims from | Claude Code's step-6 report to Chethan (Dec 12) and the Dec 12 RUN_LOG entries |
+| Claims from | Claude Code's step-6 report to Chethan (Dec 12) and the Dec 12 run-log entries (now in logs/runs/fall-2026-chethangowda-git-1.md); X1 to X4: the Dec 14 fixes after the review |
 | Machine output | `evidence/claims-check.json` |
 
 ## Graph
@@ -43,13 +43,17 @@ Each row: claim → record (file and field) → value recomputed from that recor
 | F4 | Controlled failure used 3 network requests | `controlled-failure/result.json: decision.budget` | {'network': '3/200', 'claude': '0/50', 'seconds': '1.8/600'} | **SUPPORTED** |
 | F5 | Recovery: 5831802 removed, new fingerprint 07c29fa9…28976a70 | `state/proposals/SYNTHETIC-recovery-20261212T093632Z.json (fingerprint recomputed)` | shortlist ['006928a3', '04ae2786']; recomputed 07c29fa9…28976a70 | **SUPPORTED** |
 | D1 | Chethan refused the real proposal; the gate refused with 0 network requests | `state/approvals/20261212T093632Z.jsonl; state/decisions/20261212T093632Z.jsonl` | refuse by 'Chethan' at 2026-12-12T10:31:57Z; gate refuse, network 0/200 | **SUPPORTED** |
-| D2 | Chethan approved the recovery; the gate re-checked both postings live and acted (2 requests) | `state/approvals/SYNTHETIC-recovery-20261212T093632Z.jsonl; state/decisions/SYNTHETIC-recovery-20261212T093632Z.jsonl; state/approved/SYNTHETIC-recovery-20261212T093632Z.json` | approve at 2026-12-12T10:32:09Z (simulated False); gate act, re-checks ['live', 'live'], network 2/200; approved file True | **SUPPORTED** |
+| D2 | Chethan approved the recovery; the gate re-checked both postings live and acted (2 requests) | `state/approvals/SYNTHETIC-recovery-20261212T093632Z.jsonl; state/decisions/SYNTHETIC-recovery-20261212T093632Z.jsonl; state/approved/SYNTHETIC-recovery-20261212T093632Z.json` | approve at 2026-12-12T10:32:09Z (simulated False); gate on 2026-12-12T10:32:13Z: act, re-checks ['live', 'live'], re-check verdicts ['rejected', 'rejected'], network 2/200; approved file True | **SUPPORTED** |
 | D3 | Chethan typed the commands; Claude Code executed them | `FRICTIONAL.md entry 1 (Chethan's statement)` | stated in FRICTIONAL.md; the records cannot show who pressed enter | **QUALIFIED** |
 | B1 | The changed-posting demo acted, then refused the old approval (fingerprint mismatch) | `demos/changed-posting/result.json` | before act, after refuse: fingerprint mismatch: approval covers 1a… | **SUPPORTED** |
 | B2 | JS4's agent/ and config/ were copied unchanged (sha256 identical) | `recomputed now: sha256 of each file in both folders` | 16 of 16 identical | **SUPPORTED** |
 | B3 | 130 tests pass | `tests-20261214T010612Z.txt` | 130 passed in 2.67s (ran 2026-12-14T01:06:12Z: python3 -m pytest -q tests) | **SUPPORTED** |
 | B4 | 5 deliberate mutations of the gate were each caught by at least one test | `none (scratch copy, output not saved)` | no record in the repository | **UNSUPPORTED** |
 | B5 | The conformance check passed on 65 files | `none (output not saved)` | no record in the repository | **UNSUPPORTED** |
+| X1 | After the finding-1 fix, 132 tests pass | `tests-20261214T014847Z.txt` | 132 passed in 2.67s (ran 2026-12-14T01:48:47Z: python3 -m pytest -q tests) | **SUPPORTED** |
+| X2 | gate.check on the recovery on Dec 14 refused because Chethan's approval had expired (0 network) | `state/decisions/SYNTHETIC-recovery-20261212T093632Z.jsonl (Dec 14 line)` | [('2026-12-14T01:42:47Z', 'refuse', '0/200', 'expired: approved 2026-12-12T1')] | **SUPPORTED** |
+| X3 | A labeled REPLAY of the Dec 12 decision with the fixed gate refused both postings as filter-rejected (2 network) | `controlled-failure/REPLAY-after-fix.json` | label starts 'REPLAY:'; clock 2026-12-12T10:32:13Z; original act; replay refuse; ['refuse', 'refuse']; network 2/200 | **SUPPORTED** |
+| X4 | The JS5 run-log entries were moved out of logs/RUN_LOG.md, which is back to its state before 9958368 | `git diff 9958368^ -- logs/RUN_LOG.md; logs/runs/fall-2026-chethangowda-git-1.md` | RUN_LOG.md diff empty: True; Dec 12 entries in the new file: 2 | **SUPPORTED** |
 
 ## Notes on QUALIFIED and UNSUPPORTED claims
 

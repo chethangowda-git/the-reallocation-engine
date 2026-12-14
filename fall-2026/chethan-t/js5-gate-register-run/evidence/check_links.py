@@ -64,8 +64,10 @@ EXPECT = {
     "controlled-failure/RESULT.md": ["The gate's decision: **refuse**", "| 404 |"],
     "demos/changed-posting/RESULT.md": ["Before the change: **act**", "After changing one title: **refuse**"],
     "evaluation/EVALUATION.md": ["Skip rate: 7/7", "SYNTHETIC-6-from-5990250"],
-    "evidence/CLAIMS.md": ["21 claims are supported", "| R8 |", "Orphan claim removed"],
+    "evidence/CLAIMS.md": ["25 claims are supported", "| R8 |", "Orphan claim removed"],
     "evidence/tests-20261214T010612Z.txt": ["130 passed"],
+    "evidence/tests-20261214T014847Z.txt": ["132 passed"],
+    "controlled-failure/REPLAY-after-fix.json": ["\"replay_decision\": \"refuse\"", "REPLAY"],
     "../../../logs/runs/fall-2026-chethangowda-git-1.md": ["INFO 7375 JS5 gate"],
 }
 for n, t in [(1, "Brief"), (2, "Data boundary"), (3, "Action-surface map"), (4, "Plan"), (5, "Gates"),

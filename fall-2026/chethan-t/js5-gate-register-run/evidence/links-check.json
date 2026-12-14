@@ -383,6 +383,21 @@
   },
   {
     "doc": "packet/03-action-surface-map.md",
+    "text": "REGISTER.md",
+    "link": "../REGISTER.md",
+    "target": "REGISTER.md",
+    "opened": "file on disk",
+    "phrases": [
+      "## Data",
+      "## Never",
+      "## Deferral case",
+      "`PAUSE` file"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/03-action-surface-map.md",
     "text": "gate/approve.py",
     "link": "../gate/approve.py",
     "target": "gate/approve.py",
@@ -796,7 +811,7 @@
     "target": "evidence/CLAIMS.md",
     "opened": "file on disk",
     "phrases": [
-      "21 claims are supported",
+      "25 claims are supported",
       "| R8 |",
       "Orphan claim removed"
     ],
@@ -881,9 +896,34 @@
   },
   {
     "doc": "packet/07-evidence.md",
-    "text": "logs/RUN_LOG.md",
-    "link": "../../../../logs/RUN_LOG.md",
-    "target": "../../../logs/RUN_LOG.md",
+    "text": "evidence/tests-20261214T014847Z.txt",
+    "link": "../evidence/tests-20261214T014847Z.txt",
+    "target": "evidence/tests-20261214T014847Z.txt",
+    "opened": "file on disk",
+    "phrases": [
+      "132 passed"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/07-evidence.md",
+    "text": "controlled-failure/REPLAY-after-fix.json",
+    "link": "../controlled-failure/REPLAY-after-fix.json",
+    "target": "controlled-failure/REPLAY-after-fix.json",
+    "opened": "file on disk",
+    "phrases": [
+      "\"replay_decision\": \"refuse\"",
+      "REPLAY"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/07-evidence.md",
+    "text": "logs/runs/fall-2026-chethangowda-git-1.md",
+    "link": "../../../../logs/runs/fall-2026-chethangowda-git-1.md",
+    "target": "../../../logs/runs/fall-2026-chethangowda-git-1.md",
     "opened": "file on disk",
     "phrases": [
       "INFO 7375 JS5 gate"
@@ -911,7 +951,7 @@
     "target": "evidence/CLAIMS.md",
     "opened": "file on disk",
     "phrases": [
-      "21 claims are supported",
+      "25 claims are supported",
       "| R8 |",
       "Orphan claim removed"
     ],
@@ -1054,7 +1094,7 @@
     "target": "evidence/CLAIMS.md",
     "opened": "file on disk",
     "phrases": [
-      "21 claims are supported",
+      "25 claims are supported",
       "| R8 |",
       "Orphan claim removed"
     ],

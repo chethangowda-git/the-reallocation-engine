@@ -62,6 +62,14 @@ def claims():
     same = [f for f in copied if sha(HERE / f) == sha(js4 / f)]
     test_rec = sorted((HERE / "evidence").glob("tests-*.txt"))
     test_line = test_rec[-1].read_text().strip().splitlines()[-1] if test_rec else None
+    b3_rec = HERE / "evidence/tests-20261214T010612Z.txt"
+    b3_line = b3_rec.read_text().strip().splitlines()[-1]
+    dec12 = next(d for d in dec_rec if d["decided_at"].startswith("2026-12-12"))
+    dec14 = [d for d in dec_rec if d["decided_at"].startswith("2026-12-14")]
+    replay = j("controlled-failure/REPLAY-after-fix.json")
+    runlog_same = subprocess.run(["git", "diff", "--quiet", "9958368^", "--", "logs/RUN_LOG.md"],
+                                 cwd=HERE.parents[2]).returncode == 0
+    moved = (HERE.parents[2] / "logs/runs/fall-2026-chethangowda-git-1.md").read_text(encoding="utf-8")
 
     C = []
 
@@ -149,11 +157,14 @@ def claims():
         appr_real[-1]["decision"] == "refuse" and dec_real[-1]["decision"] == "refuse" and dec_real[-1]["budget"]["network"] == "0/200")
     add("D2", "Chethan approved the recovery; the gate re-checked both postings live and acted (2 requests)",
         f"state/approvals/{REC}.jsonl; state/decisions/{REC}.jsonl; state/approved/{REC}.json",
-        f"{appr_rec[-1]['decision']} at {appr_rec[-1]['approved_at']} (simulated {appr_rec[-1]['simulated']}); gate {dec_rec[-1]['decision']}, "
-        f"re-checks {[p['recheck']['result'] for p in dec_rec[-1]['postings']]}, network {dec_rec[-1]['budget']['network']}; "
+        f"{appr_rec[-1]['decision']} at {appr_rec[-1]['approved_at']} (simulated {appr_rec[-1]['simulated']}); gate on "
+        f"{dec12['decided_at']}: {dec12['decision']}, re-checks {[p['recheck']['result'] for p in dec12['postings']]}, "
+        f"re-check verdicts {[p['recheck'].get('verdict') for p in dec12['postings']]}, network {dec12['budget']['network']}; "
         f"approved file {(HERE / f'state/approved/{REC}.json').exists()}",
-        appr_rec[-1]["decision"] == "approve" and not appr_rec[-1]["simulated"] and dec_rec[-1]["decision"] == "act"
-        and [p["recheck"]["result"] for p in dec_rec[-1]["postings"]] == ["live", "live"])
+        appr_rec[-1]["decision"] == "approve" and not appr_rec[-1]["simulated"] and dec12["decision"] == "act"
+        and [p["recheck"]["result"] for p in dec12["postings"]] == ["live", "live"],
+        note="True of what the Dec 12 gate did, but that act was wrong: both postings were filter-rejected and the "
+             "gate should have refused (review finding 1, FRICTIONAL 12; fixed Dec 14, see X1 to X3).")
     add("D3", "Chethan typed the commands; Claude Code executed them", "FRICTIONAL.md entry 1 (Chethan's statement)",
         "stated in FRICTIONAL.md; the records cannot show who pressed enter", True, "QUALIFIED",
         "Supported by Chethan's own statement, not by a machine record.")
@@ -164,15 +175,39 @@ def claims():
         demo["before"]["decision"] == "act" and demo["after"]["decision"] == "refuse")
     add("B2", "JS4's agent/ and config/ were copied unchanged (sha256 identical)", "recomputed now: sha256 of each file in both folders",
         f"{len(same)} of {len(copied)} identical", len(same) == len(copied))
-    add("B3", "130 tests pass", test_rec[-1].name if test_rec else "none",
-        f"{test_line} ({test_rec[-1].read_text().splitlines()[0] if test_rec else 'no record'})",
-        bool(test_line and test_line.startswith("130 passed")),
+    add("B3", "130 tests pass", b3_rec.name,
+        f"{b3_line} ({b3_rec.read_text().splitlines()[0]})",
+        b3_line.startswith("130 passed"),
         note="The Dec 12 claim had no saved output; this record was made on re-running.")
     add("B4", "5 deliberate mutations of the gate were each caught by at least one test", "none (scratch copy, output not saved)",
         "no record in the repository", False, "UNSUPPORTED", "Only the session and commit 55d092d's message say so. "
         "To support it: re-run the mutations and save the output.")
     add("B5", "The conformance check passed on 65 files", "none (output not saved)", "no record in the repository", False,
         "UNSUPPORTED", "The folder has changed since, so re-running would check a different set of files.")
+
+    # ---- Dec 14: after the review
+    add("X1", "After the finding-1 fix, 132 tests pass", test_rec[-1].name if test_rec else "none",
+        f"{test_line} ({test_rec[-1].read_text().splitlines()[0] if test_rec else 'no record'})",
+        bool(test_line and test_line.startswith("132 passed")),
+        note="The two new tests' failures before the fix are recorded only in commit cdc5102's message, not in a saved output.")
+    add("X2", "gate.check on the recovery on Dec 14 refused because Chethan's approval had expired (0 network)",
+        f"state/decisions/{REC}.jsonl (Dec 14 line)",
+        f"{[(d['decided_at'], d['decision'], d['budget']['network'], d['reasons'][0][:30]) for d in dec14]}",
+        len(dec14) == 1 and dec14[0]["decision"] == "refuse" and dec14[0]["reasons"][0].startswith("expired")
+        and dec14[0]["budget"]["network"] == "0/200",
+        note="Expiry refused it before any re-check, so this decision does not test the fix; X3 does.")
+    add("X3", "A labeled REPLAY of the Dec 12 decision with the fixed gate refused both postings as filter-rejected (2 network)",
+        "controlled-failure/REPLAY-after-fix.json",
+        f"label starts {replay['label'][:7]!r}; clock {replay['clock_set_to']}; original {replay['original_decision']}; "
+        f"replay {replay['replay_decision']}; {[x['decision'] for x in replay['postings']]}; network {replay['budget']['network']}",
+        replay["label"].startswith("REPLAY") and replay["original_decision"] == "act" and replay["replay_decision"] == "refuse"
+        and all(x["decision"] == "refuse" and any("filter verdict is rejected" in r for r in x["reasons"]) for x in replay["postings"])
+        and len(replay["postings"]) == 2 and replay["budget"]["network"] == "2/200",
+        note="A replay, not a gate decision: nothing was written to state/.")
+    add("X4", "The JS5 run-log entries were moved out of logs/RUN_LOG.md, which is back to its state before 9958368",
+        "git diff 9958368^ -- logs/RUN_LOG.md; logs/runs/fall-2026-chethangowda-git-1.md",
+        f"RUN_LOG.md diff empty: {runlog_same}; Dec 12 entries in the new file: {moved.count('### 2026-12-12 — INFO 7375 JS5 gate')}",
+        runlog_same and moved.count("### 2026-12-12 — INFO 7375 JS5 gate") == 2)
 
     removed = [{"claim": "The real shortlisted posting reads like a PERM labor-certification ad",
                 "why": "Claude Code's own reading, not a record and not a check. No file supports it, so it is taken out of "
@@ -194,7 +229,7 @@ def render(C, removed):
          f"- {count['MISMATCH']} claims disagree with their record.",
          f"- **{len(removed)} orphan claim was removed** from the report (shown struck through below).", "",
          "## Run record", "", "| | |", "|---|---|", "| Command | `python3 evidence/check_claims.py` (no network) |",
-         "| Claims from | Claude Code's step-6 report to Chethan (Dec 12) and the Dec 12 run-log entries (now in logs/runs/fall-2026-chethangowda-git-1.md) |",
+         "| Claims from | Claude Code's step-6 report to Chethan (Dec 12) and the Dec 12 run-log entries (now in logs/runs/fall-2026-chethangowda-git-1.md); X1 to X4: the Dec 14 fixes after the review |",
          "| Machine output | `evidence/claims-check.json` |", "",
          "## Graph", "", "Each row: claim → record (file and field) → value recomputed from that record → status.", "",
          "| Id | Claim | Record | Recomputed from the record | Status |", "|---|---|---|---|---|"]

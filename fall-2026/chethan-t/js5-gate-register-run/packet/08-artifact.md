@@ -4,7 +4,7 @@
 
 This describes what was built and how to run it. Read it if you want to reproduce a run or check a proposal yourself.
 
-The artifact is Job-Search Agent 4's agent, copied unchanged, plus an approval gate: 1,167 lines of Python in `gate/` (counted with `wc -l` on Dec 13), standard library only, with 130 tests. It runs from this folder with the commands below. Its output is a proposal that waits for Chethan, and the gate acts only on a proposal he approved and that still checks out live.
+The artifact is Job-Search Agent 4's agent, copied unchanged, plus an approval gate: 1,175 lines of Python in `gate/` (counted with `wc -l` on Dec 14, after the finding-1 fix; 1,167 before it), standard library only, with 132 tests. It runs from this folder with the commands below. Its output is a proposal that waits for Chethan, and the gate acts only on a proposal he approved and that still checks out live.
 
 ## Commands
 

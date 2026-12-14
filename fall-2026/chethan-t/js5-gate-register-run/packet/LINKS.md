@@ -4,8 +4,8 @@
 
 This page shows that every link in the packet was opened and says what the packet claims it says. A link is a claim, so each one was checked for three things: the file exists, the named section exists, and the words that back the claim are in the file. Read it before trusting a link.
 
-- **94 links** to **51 distinct targets** were opened.
-- **94 passed, 0 failed.** No link failed.
+- **97 links** to **53 distinct targets** were opened.
+- **97 passed, 0 failed.** No link failed.
 - The JS1 link points to the course repository on GitHub; it was opened from the local copy of that branch, not from GitHub.
 
 ## Run record
@@ -50,6 +50,7 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/02-data-boundary.md | gate/redact.py | `../gate/redact.py` | “Known limit”; “def redact(” | ok |
 | packet/03-action-surface-map.md | JS2 PERMISSIONS.md | `../../js2-loop-tools-diff/PERMISSIONS.md` | “boards-api.greenhouse.io”; “api.lever.co”; “write only to state and jobs” | ok |
 | packet/03-action-surface-map.md | JS4 PLAN.md §5 | `../../js4-plan-evidence-memory/PLAN.md#5-budgets-per-run` | “at most 200 requests”; “Only I change these”; “Stale write” | ok |
+| packet/03-action-surface-map.md | REGISTER.md | `../REGISTER.md` | “## Data”; “## Never”; “## Deferral case”; “`PAUSE` file” | ok |
 | packet/03-action-surface-map.md | gate/approve.py | `../gate/approve.py` | “NOT RECORDED” | ok |
 | packet/03-action-surface-map.md | gate/check.py | `../gate/check.py` | “def live_recheck”; “state/approved/” | ok |
 | packet/03-action-surface-map.md | REGISTER.md | `../REGISTER.md` | “## Data”; “## Never”; “## Deferral case”; “`PAUSE` file” | ok |
@@ -81,16 +82,18 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/06-premortem.md | FILTER_NOTES.md | `../FILTER_NOTES.md` | “OPEN 1: check 3”; “OPEN 2: evaluation item 6” | ok |
 | packet/06-premortem.md | FILTER_NOTES.md | `../FILTER_NOTES.md` | “OPEN 1: check 3”; “OPEN 2: evaluation item 6” | ok |
 | packet/06-premortem.md | the run's proposal | `../runs/20261212T093632Z/proposal.md` | “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
-| packet/07-evidence.md | evidence/CLAIMS.md | `../evidence/CLAIMS.md` | “21 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
+| packet/07-evidence.md | evidence/CLAIMS.md | `../evidence/CLAIMS.md` | “25 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
 | packet/07-evidence.md | evaluation/EVALUATION.md | `../evaluation/EVALUATION.md` | “Skip rate: 7/7”; “SYNTHETIC-6-from-5990250” | ok |
 | packet/07-evidence.md | runs/20261212T093632Z/report.md | `../runs/20261212T093632Z/report.md` | “# Run report” | ok |
 | packet/07-evidence.md | runs/20261212T093632Z/proposal.md | `../runs/20261212T093632Z/proposal.md` | “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
 | packet/07-evidence.md | controlled-failure/RESULT.md | `../controlled-failure/RESULT.md` | “The gate's decision: **refuse**”; “/ 404 /” | ok |
 | packet/07-evidence.md | demos/changed-posting/RESULT.md | `../demos/changed-posting/RESULT.md` | “Before the change: **act**”; “After changing one title: **refuse**” | ok |
 | packet/07-evidence.md | evidence/tests-20261214T010612Z.txt | `../evidence/tests-20261214T010612Z.txt` | “130 passed” | ok |
-| packet/07-evidence.md | logs/RUN_LOG.md | `../../../../logs/RUN_LOG.md` | “INFO 7375 JS5 gate” | ok |
+| packet/07-evidence.md | evidence/tests-20261214T014847Z.txt | `../evidence/tests-20261214T014847Z.txt` | “132 passed” | ok |
+| packet/07-evidence.md | controlled-failure/REPLAY-after-fix.json | `../controlled-failure/REPLAY-after-fix.json` | “"replay_decision": "refuse"”; “REPLAY” | ok |
+| packet/07-evidence.md | logs/runs/fall-2026-chethangowda-git-1.md | `../../../../logs/runs/fall-2026-chethangowda-git-1.md` | “INFO 7375 JS5 gate” | ok |
 | packet/07-evidence.md | JS4 MATRIX.md | `../../js4-plan-evidence-memory/evidence/MATRIX.md` | “Location / remote”; “Work authorization / sponsorship” | ok |
-| packet/08-artifact.md | CLAIMS.md | `../evidence/CLAIMS.md` | “21 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
+| packet/08-artifact.md | CLAIMS.md | `../evidence/CLAIMS.md` | “25 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
 | packet/08-artifact.md | gate/core.py | `../gate/core.py` | “def approval_problems”; “def decide”; “ATTENTION = 10” | ok |
 | packet/08-artifact.md | gate/redact.py | `../gate/redact.py` | “Known limit”; “def redact(” | ok |
 | packet/08-artifact.md | gate/run.py | `../gate/run.py` | “def fetch_watcher”; “redact.redact(attempt["body"])” | ok |
@@ -101,7 +104,7 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/08-artifact.md | JS3 FILTER.md | `../../js3-filter-tool-score/FILTER.md` | “Persona: Arjun Mehta”; “Version: v1.4”; “Senior" or "Lead"” | ok |
 | packet/08-artifact.md | JS4 README.md | `../../js4-plan-evidence-memory/README.md` | “## Language and toolchain”; “remembers job postings” | ok |
 | packet/09-audit-note.md | The packet brief | `01-brief.md` | “# 1. Brief” | ok |
-| packet/09-audit-note.md | the claim graph | `../evidence/CLAIMS.md` | “21 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
+| packet/09-audit-note.md | the claim graph | `../evidence/CLAIMS.md` | “25 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
 | packet/09-audit-note.md | FRICTIONAL.md | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last” | ok |
 | packet/09-audit-note.md | FILTER_NOTES.md | `../FILTER_NOTES.md` | “OPEN 1: check 3”; “OPEN 2: evaluation item 6” | ok |
 | packet/10-transfer-reflection.md | EVALUATION.md | `../evaluation/EVALUATION.md` | “Skip rate: 7/7”; “SYNTHETIC-6-from-5990250” | ok |
