@@ -23,7 +23,7 @@ Nothing was changed. The filter rules belong to Chethan and stay at version v1.4
 - **What happened:** Analytic Partners `b2c6a04c-e8fe-4caf-ba40-0d4b3db809fb`, title "Sr. Software Engineer", got check 3 = pass with the note "not a Senior/Lead title". The years were never read.
 - **Did it change the verdict?** No. The posting states "2 years of experience", which passes check 3 either way.
 - **Why it matters:** any "Sr." title with "5+ years" would pass check 3 untested.
-- **Evidence:** `runs/20261212T093632Z/trace.jsonl` (the posting's row), [the run's proposal](runs/20261212T093632Z/proposal.md), the commit `97b5ddc`.
+- **Evidence:** [evidence/filter-checks-b2c6a04c.txt](evidence/filter-checks-b2c6a04c.txt), made by re-running the JS3 filter on the saved posting (Dec 14 UTC): check 3 note "not a Senior/Lead title", stated years 2. The run's `trace.jsonl` stores only the failed checks (none), not per-check notes. The posting is in [the run's proposal](runs/20261212T093632Z/proposal.md) (commit `97b5ddc`).
 
 ## OPEN 2: evaluation item 6 (sales retitled "Software Engineer") passed 5 of 6 checks
 
