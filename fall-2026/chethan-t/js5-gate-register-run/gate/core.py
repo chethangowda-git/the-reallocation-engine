@@ -176,14 +176,22 @@ def decide(proposal, approval, *, now, newer_run, recheck, paused):
     for p in proposal["shortlist"]:
         r = recheck(p)
         row = {"board": p["board"], "id": p["id"], "title": p["title"], "recheck": r}
+        refuse = []
         if r["result"] == "gone":
-            row.update(decision="refuse", reasons=[f"gone: {r['reason']}"])
+            refuse.append(f"gone: {r['reason']}")
         elif r["result"] == "live":
             diffs = [f"{f} {p[f]!r} -> {r.get(f)!r}" for f in ("title", "url", "verdict") if r.get(f) != p[f]]
             if diffs:
-                row.update(decision="refuse", reasons=["changed since the proposal: " + "; ".join(diffs)])
-            else:
-                row.update(decision="act", reasons=[r["reason"]])
+                refuse.append("changed since the proposal: " + "; ".join(diffs))
+        # Review finding 1 (APPROVAL.md section 4, "a shortlisted posting fails a check"): a posting the
+        # filter rejected, in the proposal or in today's re-check, is refused even if live and unchanged.
+        if p["verdict"] == "rejected" or r.get("verdict") == "rejected":
+            refuse.append(f"filter verdict is rejected (proposal: {p['verdict']}, re-check: {r.get('verdict')}): "
+                          "a shortlisted posting fails a check")
+        if refuse:
+            row.update(decision="refuse", reasons=refuse)
+        elif r["result"] == "live":
+            row.update(decision="act", reasons=[r["reason"]])
         else:
             row.update(decision="defer", reasons=[f"not yet: re-check could not tell: {r['reason']}"])
         rows.append(row)
