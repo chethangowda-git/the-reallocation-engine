@@ -5,6 +5,8 @@
 3 checks the predicate (APPROVAL.md section 2)                     -> not approved: exit 1; refuse: exit 2
 4 re-checks EVERY shortlisted posting through its board API        -> gone / changed: refuse (exit 2);
   (JS4 liveness rules; one GET per posting, within the JS4 budget)    cannot tell: defer (exit 1)
+  a posting the filter rejected (in the proposal or on re-check) refuses (exit 2), even if it is live
+  and unchanged or the board cannot be reached (review finding 1, fixed Dec 14)
 5 only if all pass: writes the approved shortlist to state/approved/<id>.json (the one action; exit 0)
 Every decision is appended to state/decisions/<id>.jsonl.
 """
