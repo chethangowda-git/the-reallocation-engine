@@ -45,3 +45,8 @@ Not fixed: findings 2 and 6 (FRICTIONAL 13, 14). Gate: JS5 sign-off not given.
 Chethan signed SIGNOFF.md ("Signed: Chethan Gowda GT, Dec 14 2026"). Before signing: 132 tests pass
 (`evidence/tests-20261214T023757Z.txt`), claims 25 supported / 3 qualified / 2 unsupported / 0 mismatch,
 128 packet links, 0 failed. Not fixed and listed in the sign-off: review findings 2 and 6.
+
+### 2026-12-14 — INFO 7375 JS5 gate · mutation and conformance re-run
+`python3 evidence/mutation_check.py` (03:11:51Z): baseline 132 passed; the 5 mutations named in `55d092d`
+each caught (5 of 5). `node scripts/conformance.mjs` on the JS5 folder (03:12:23Z): 92 files, all conform.
+Claims now 26 supported / 4 qualified / 0 unsupported / 0 mismatch. SIGNOFF not changed.

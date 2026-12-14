@@ -66,6 +66,7 @@ touch PAUSE
 # evidence (no network)
 python3 evidence/check_claims.py    # claim-to-evidence graph -> evidence/CLAIMS.md
 python3 evidence/check_links.py     # opens every packet link -> packet/LINKS.md
+python3 evidence/mutation_check.py  # breaks the gate 5 ways in a temporary copy; which tests catch each
 ```
 
 Budgets per run (JS4's PLAN.md; only I change them): 200 network requests, 50 `claude -p` calls, 600 seconds. An approval expires 24 hours after it is given, or at the next run. At most 10 postings are shown per proposal.
@@ -89,10 +90,11 @@ All times UTC.
 | Dec 14, 01:42:47 | `gate.check` on the recovery proposal | refuse, approval expired; nothing re-checked | `state/decisions/SYNTHETIC-recovery-20261212T093632Z.jsonl` |
 | Dec 14, 01:42:58 | Replay of the Dec 12 decision with the fixed gate (labeled REPLAY) | refuse: both postings filter-rejected; 2/200 network; nothing written to `state/` | `controlled-failure/REPLAY-after-fix.json` |
 | Dec 14, 01:48:47 | Tests | 132 passed | `evidence/tests-20261214T014847Z.txt` |
+| Dec 14, 03:11:51 | `python3 evidence/mutation_check.py`: the 5 gate mutations of Dec 12, re-run with a stored script | baseline 132 passed; 5 of 5 caught, each by 1 or 2 named tests | `evidence/mutations-20261214T031151Z.txt` |
+| Dec 14, 03:12:23 | `node scripts/conformance.mjs` on this folder (from the repository root) | 92 files, all conform | `evidence/conformance-20261214T031223Z.txt` |
 
-Three things ran without a stored command:
+Two things ran without a stored command:
 - **The replay** was a Python snippet run in the Claude Code session. It called the gate's own `decide()` with the clock set to the Dec 12 decision time and the live re-check; its inputs and output are in the replay record.
-- **The 5 mutation checks** of Dec 12 ran in a scratch copy; their output was not saved.
 - **The review** is recorded as text in `review/REVIEW_RUN.txt`, not as a script.
 
 ## Where things are
