@@ -4,8 +4,8 @@
 
 This page shows that every link in the packet was opened and says what the packet claims it says. A link is a claim, so each one was checked for three things: the file exists, the named section exists, and the words that back the claim are in the file. Read it before trusting a link.
 
-- **104 links** to **58 distinct targets** were opened.
-- **104 passed, 0 failed.** No link failed.
+- **119 links** to **60 distinct targets** were opened.
+- **119 passed, 0 failed.** No link failed.
 - The JS1 link points to the course repository on GitHub; it was opened from the local copy of that branch, not from GitHub.
 
 ## Run record
@@ -28,7 +28,7 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/01-brief.md | JS1 CONTRACT.md | `https://github.com/chethangowda-git/info-7375-prompt-engineering-for-generative-ai/blob/js1-chethan-g/fall-2026/chethan-t/js1-contract-and-watch/CONTRACT.md` | “Written: 2026-10-31, before any code was written or run.”; “klaviyo”; “Arjun Mehta” | ok |
 | packet/01-brief.md | JS2 PERMISSIONS.md | `../../js2-loop-tools-diff/PERMISSIONS.md` | “boards-api.greenhouse.io”; “api.lever.co”; “write only to state and jobs” | ok |
 | packet/01-brief.md | JS3 FILTER.md | `../../js3-filter-tool-score/FILTER.md` | “Persona: Arjun Mehta”; “Version: v1.4”; “Senior" or "Lead"” | ok |
-| packet/01-brief.md | JS4 README.md | `../../js4-plan-evidence-memory/README.md` | “## Language and toolchain”; “remembers job postings” | ok |
+| packet/01-brief.md | JS4 README.md | `../../js4-plan-evidence-memory/README.md` | “## Language and toolchain”; “remembers job postings”; “**0 postings were relevant on either day.**” | ok |
 | packet/01-brief.md | APPROVAL.md | `../APPROVAL.md` | “Version: v1 (written before the gate is built)”; “## 3. Fingerprint”; “## 6. Attention budget” | ok |
 | packet/01-brief.md | REGISTER.md | `../REGISTER.md` | “## Data”; “## Never”; “## Deferral case”; “`PAUSE` file” | ok |
 | packet/01-brief.md | the assignment | `../ASSIGNMENT.md` | “What this assignment is”; “Job-Search Agent 5” | ok |
@@ -60,7 +60,7 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/04-plan.md | JS4 PLAN.md §5 | `../../js4-plan-evidence-memory/PLAN.md#5-budgets-per-run` | “at most 200 requests”; “Only I change these”; “Stale write” | ok |
 | packet/04-plan.md | gate/run.py | `../gate/run.py` | “def fetch_watcher”; “redact.redact(attempt["body"])” | ok |
 | packet/04-plan.md | JS5_PROMPT.md | `../JS5_PROMPT.md` | “PHASE 1. Build on my JS4 agent” | ok |
-| packet/04-plan.md | FRICTIONAL.md | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last” | ok |
+| packet/04-plan.md | FRICTIONAL.md | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last”; “I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it” | ok |
 | packet/05-gates.md | APPROVAL.md | `../APPROVAL.md` | “Version: v1 (written before the gate is built)”; “## 3. Fingerprint”; “## 6. Attention budget” | ok |
 | packet/05-gates.md | gate/core.py | `../gate/core.py` | “def approval_problems”; “def decide”; “ATTENTION = 10” | ok |
 | packet/05-gates.md | approval | `../state/approvals/20261212T093632Z.jsonl` | “"decision": "refuse"”; “Stack mismatch” | ok |
@@ -70,22 +70,22 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/05-gates.md | approval | `../state/approvals/SYNTHETIC-controlled-failure-20261212T093632Z.jsonl` | “"simulated": true”; “SIMULATED” | ok |
 | packet/05-gates.md | result | `../controlled-failure/RESULT.md` | “The gate's decision: **refuse**”; “/ 404 /” | ok |
 | packet/05-gates.md | result | `../demos/changed-posting/RESULT.md` | “Before the change: **act**”; “After changing one title: **refuse**” | ok |
-| packet/05-gates.md | FRICTIONAL.md | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last” | ok |
+| packet/05-gates.md | FRICTIONAL.md | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last”; “I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it” | ok |
 | packet/05-gates.md | REGISTER.md | `../REGISTER.md` | “## Data”; “## Never”; “## Deferral case”; “`PAUSE` file” | ok |
 | packet/05-gates.md | JS2 GATE.md | `../../js2-loop-tools-diff/GATE.md` | “## Boards”; “/ HubSpot / Greenhouse /”; “/ Analytic Partners / Lever /” | ok |
 | packet/05-gates.md | JS3 SIGNOFF.md | `../../js3-filter-tool-score/SIGNOFF.md` | “Signed or withheld:** Chethan Gowda” | ok |
-| packet/05-gates.md | JS4 SIGNOFF.md | `../../js4-plan-evidence-memory/SIGNOFF.md` | “Signed: Chethan Gowda GT, Dec 6 2026” | ok |
+| packet/05-gates.md | JS4 SIGNOFF.md | `../../js4-plan-evidence-memory/SIGNOFF.md` | “Signed: Chethan Gowda GT, Dec 6 2026”; “By hand (Dec 6, browser)”; “All 4 showed the job as gone”; “The live one closed after the Dec 4 run”; “both come from the same vendor's API” | ok |
 | packet/06-premortem.md | JS4 PREMORTEM.md | `../../js4-plan-evidence-memory/evidence/premortem/PREMORTEM.md` | “lost update”; “d90eb17” | ok |
 | packet/06-premortem.md | PREDICTION.md | `../controlled-failure/PREDICTION.md` | “HubSpot 5831802”; “should refuse it before acting” | ok |
 | packet/06-premortem.md | RESULT.md | `../controlled-failure/RESULT.md` | “The gate's decision: **refuse**”; “/ 404 /” | ok |
 | packet/06-premortem.md | EVALUATION.md | `../evaluation/EVALUATION.md` | “Skip rate: 7/7”; “SYNTHETIC-6-from-5990250” | ok |
 | packet/06-premortem.md | FILTER_NOTES.md | `../FILTER_NOTES.md` | “OPEN 1: check 3”; “OPEN 2: evaluation item 6” | ok |
 | packet/06-premortem.md | FILTER_NOTES.md | `../FILTER_NOTES.md` | “OPEN 1: check 3”; “OPEN 2: evaluation item 6” | ok |
-| packet/06-premortem.md | the run's proposal | `../runs/20261212T093632Z/proposal.md` | “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
+| packet/06-premortem.md | the run's proposal | `../runs/20261212T093632Z/proposal.md` | “/ Sr. Software Engineer / relevant / 0.1 /”; “Scores are a model judgment”; “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
 | packet/07-evidence.md | evidence/CLAIMS.md | `../evidence/CLAIMS.md` | “25 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
 | packet/07-evidence.md | evaluation/EVALUATION.md | `../evaluation/EVALUATION.md` | “Skip rate: 7/7”; “SYNTHETIC-6-from-5990250” | ok |
 | packet/07-evidence.md | runs/20261212T093632Z/report.md | `../runs/20261212T093632Z/report.md` | “# Run report” | ok |
-| packet/07-evidence.md | runs/20261212T093632Z/proposal.md | `../runs/20261212T093632Z/proposal.md` | “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
+| packet/07-evidence.md | runs/20261212T093632Z/proposal.md | `../runs/20261212T093632Z/proposal.md` | “/ Sr. Software Engineer / relevant / 0.1 /”; “Scores are a model judgment”; “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
 | packet/07-evidence.md | controlled-failure/RESULT.md | `../controlled-failure/RESULT.md` | “The gate's decision: **refuse**”; “/ 404 /” | ok |
 | packet/07-evidence.md | demos/changed-posting/RESULT.md | `../demos/changed-posting/RESULT.md` | “Before the change: **act**”; “After changing one title: **refuse**” | ok |
 | packet/07-evidence.md | evidence/tests-20261214T010612Z.txt | `../evidence/tests-20261214T010612Z.txt` | “130 passed” | ok |
@@ -102,18 +102,33 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/08-artifact.md | gate/evaluate.py | `../gate/evaluate.py` | “ITEMS = [” | ok |
 | packet/08-artifact.md | gate/demos.py | `../gate/demos.py` | “def controlled_failure”; “def changed_posting” | ok |
 | packet/08-artifact.md | JS3 FILTER.md | `../../js3-filter-tool-score/FILTER.md` | “Persona: Arjun Mehta”; “Version: v1.4”; “Senior" or "Lead"” | ok |
-| packet/08-artifact.md | JS4 README.md | `../../js4-plan-evidence-memory/README.md` | “## Language and toolchain”; “remembers job postings” | ok |
+| packet/08-artifact.md | JS4 README.md | `../../js4-plan-evidence-memory/README.md` | “## Language and toolchain”; “remembers job postings”; “**0 postings were relevant on either day.**” | ok |
 | packet/09-audit-note.md | list with sha256 | `../review/REVIEW_INPUTS.txt` | “52 files, nothing else”; “09-audit-note.md is the stub from commit 665dcdb” | ok |
 | packet/09-audit-note.md | REVIEW_PROMPT.txt | `../review/REVIEW_PROMPT.txt` | “You have not seen it before.” | ok |
 | packet/09-audit-note.md | REVIEW_RAW.md | `../review/REVIEW_RAW.md` | “I found 17 problems”; “the write-policy mismatch” | ok |
-| packet/09-audit-note.md | the findings table in REVIEW.md | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**” | ok |
+| packet/09-audit-note.md | the findings table in REVIEW.md | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**”; “/ 1 / Chethan's one real approval cleared two filter-rejected postings” | ok |
 | packet/09-audit-note.md | CHECKS.txt | `../review/CHECKS.txt` | “read-only checks of the review's findings” | ok |
-| packet/09-audit-note.md | REVIEW.md | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**” | ok |
-| packet/09-audit-note.md | REVIEW.md | `../review/REVIEW.md#chethans-predictions-found-or-missed` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**” | ok |
+| packet/09-audit-note.md | REVIEW.md | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**”; “/ 1 / Chethan's one real approval cleared two filter-rejected postings” | ok |
+| packet/09-audit-note.md | REVIEW.md | `../review/REVIEW.md#chethans-predictions-found-or-missed` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**”; “/ 1 / Chethan's one real approval cleared two filter-rejected postings” | ok |
 | packet/09-audit-note.md | The packet brief | `01-brief.md` | “# 1. Brief” | ok |
 | packet/09-audit-note.md | the claim graph | `../evidence/CLAIMS.md` | “25 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
-| packet/09-audit-note.md | FRICTIONAL.md | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last” | ok |
+| packet/09-audit-note.md | FRICTIONAL.md | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last”; “I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it” | ok |
 | packet/09-audit-note.md | FILTER_NOTES.md | `../FILTER_NOTES.md` | “OPEN 1: check 3”; “OPEN 2: evaluation item 6” | ok |
+| packet/10-transfer-reflection.md | JS3 README | `../../js3-filter-tool-score/README.md` | “of 163 postings collected on 26 November 2026, the filter kept 0” | ok |
+| packet/10-transfer-reflection.md | JS4 README | `../../js4-plan-evidence-memory/README.md` | “## Language and toolchain”; “remembers job postings”; “**0 postings were relevant on either day.**” | ok |
+| packet/10-transfer-reflection.md | the proposal | `../runs/20261212T093632Z/proposal.md` | “/ Sr. Software Engineer / relevant / 0.1 /”; “Scores are a model judgment”; “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
+| packet/10-transfer-reflection.md | my refusal | `../state/approvals/20261212T093632Z.jsonl` | “"decision": "refuse"”; “Stack mismatch” | ok |
+| packet/10-transfer-reflection.md | JS4 sign-off | `../../js4-plan-evidence-memory/SIGNOFF.md` | “Signed: Chethan Gowda GT, Dec 6 2026”; “By hand (Dec 6, browser)”; “All 4 showed the job as gone”; “The live one closed after the Dec 4 run”; “both come from the same vendor's API” | ok |
+| packet/10-transfer-reflection.md | finding 1 | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**”; “/ 1 / Chethan's one real approval cleared two filter-rejected postings” | ok |
+| packet/10-transfer-reflection.md | FRICTIONAL | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last”; “I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it” | ok |
+| packet/10-transfer-reflection.md | a replay | `../controlled-failure/REPLAY-after-fix.json` | “"replay_decision": "refuse"”; “REPLAY” | ok |
+| packet/10-transfer-reflection.md | EVALUATION.md | `../evaluation/EVALUATION.md` | “Skip rate: 7/7”; “SYNTHETIC-6-from-5990250” | ok |
+| packet/10-transfer-reflection.md | FILTER_NOTES.md | `../FILTER_NOTES.md` | “OPEN 1: check 3”; “OPEN 2: evaluation item 6” | ok |
+| packet/10-transfer-reflection.md | the liveness re-checks in the gate | `05-gates.md` | “# 5. Gates” | ok |
+| packet/10-transfer-reflection.md | the claim graph | `../evidence/CLAIMS.md` | “25 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
+| packet/10-transfer-reflection.md | the link check | `LINKS.md` | “# Packet link check”; “## All links” | ok |
+| packet/10-transfer-reflection.md | the proposal | `../runs/20261212T093632Z/proposal.md` | “/ Sr. Software Engineer / relevant / 0.1 /”; “Scores are a model judgment”; “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
+| packet/10-transfer-reflection.md | JS4 sign-off | `../../js4-plan-evidence-memory/SIGNOFF.md` | “Signed: Chethan Gowda GT, Dec 6 2026”; “By hand (Dec 6, browser)”; “All 4 showed the job as gone”; “The live one closed after the Dec 4 run”; “both come from the same vendor's API” | ok |
 | packet/10-transfer-reflection.md | EVALUATION.md | `../evaluation/EVALUATION.md` | “Skip rate: 7/7”; “SYNTHETIC-6-from-5990250” | ok |
 | packet/10-transfer-reflection.md | gates | `05-gates.md` | “# 5. Gates” | ok |
 | packet/10-transfer-reflection.md | RESULT.md | `../controlled-failure/RESULT.md` | “The gate's decision: **refuse**”; “/ 404 /” | ok |
@@ -123,5 +138,5 @@ This page shows that every link in the packet was opened and says what the packe
 | FILTER_NOTES.md | FILTER.md | `../js3-filter-tool-score/FILTER.md` | “Persona: Arjun Mehta”; “Version: v1.4”; “Senior" or "Lead"” | ok |
 | FILTER_NOTES.md | RULE_CHANGES.md | `../js3-filter-tool-score/audit/RULE_CHANGES.md` | “# Rule changes after measuring” | ok |
 | FILTER_NOTES.md | evidence/filter-checks-b2c6a04c.txt | `evidence/filter-checks-b2c6a04c.txt` | “check 3: pass; matched []; note not a Senior/Lead title”; “stated years (min_years): 2” | ok |
-| FILTER_NOTES.md | the run's proposal | `runs/20261212T093632Z/proposal.md` | “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
+| FILTER_NOTES.md | the run's proposal | `runs/20261212T093632Z/proposal.md` | “/ Sr. Software Engineer / relevant / 0.1 /”; “Scores are a model judgment”; “b2c6a04c”; “d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97” | ok |
 | FILTER_NOTES.md | EVALUATION.md | `evaluation/EVALUATION.md` | “Skip rate: 7/7”; “SYNTHETIC-6-from-5990250” | ok |

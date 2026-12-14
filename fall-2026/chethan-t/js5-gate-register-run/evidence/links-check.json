@@ -106,7 +106,8 @@
     "opened": "file on disk",
     "phrases": [
       "## Language and toolchain",
-      "remembers job postings"
+      "remembers job postings",
+      "**0 postings were relevant on either day.**"
     ],
     "result": "ok",
     "problems": []
@@ -525,7 +526,8 @@
     "opened": "file on disk",
     "phrases": [
       "executed through Claude Code rather than my own terminal",
-      "The assignment text arrived last"
+      "The assignment text arrived last",
+      "I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it"
     ],
     "result": "ok",
     "problems": []
@@ -655,7 +657,8 @@
     "opened": "file on disk",
     "phrases": [
       "executed through Claude Code rather than my own terminal",
-      "The assignment text arrived last"
+      "The assignment text arrived last",
+      "I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it"
     ],
     "result": "ok",
     "problems": []
@@ -708,7 +711,11 @@
     "target": "../js4-plan-evidence-memory/SIGNOFF.md",
     "opened": "file on disk",
     "phrases": [
-      "Signed: Chethan Gowda GT, Dec 6 2026"
+      "Signed: Chethan Gowda GT, Dec 6 2026",
+      "By hand (Dec 6, browser)",
+      "All 4 showed the job as gone",
+      "The live one closed after the Dec 4 run",
+      "both come from the same vendor's API"
     ],
     "result": "ok",
     "problems": []
@@ -798,6 +805,8 @@
     "target": "runs/20261212T093632Z/proposal.md",
     "opened": "file on disk",
     "phrases": [
+      "| Sr. Software Engineer | relevant | 0.1 |",
+      "Scores are a model judgment",
       "b2c6a04c",
       "d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97"
     ],
@@ -850,6 +859,8 @@
     "target": "runs/20261212T093632Z/proposal.md",
     "opened": "file on disk",
     "phrases": [
+      "| Sr. Software Engineer | relevant | 0.1 |",
+      "Scores are a model judgment",
       "b2c6a04c",
       "d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97"
     ],
@@ -1070,7 +1081,8 @@
     "opened": "file on disk",
     "phrases": [
       "## Language and toolchain",
-      "remembers job postings"
+      "remembers job postings",
+      "**0 postings were relevant on either day.**"
     ],
     "result": "ok",
     "problems": []
@@ -1124,7 +1136,8 @@
       "Chethan's verdict (genuine / false positive)",
       "| False positive |",
       "## Chethan's predictions: found or missed",
-      "**Missed as a finding.**"
+      "**Missed as a finding.**",
+      "| 1 | Chethan's one real approval cleared two filter-rejected postings"
     ],
     "result": "ok",
     "problems": []
@@ -1152,7 +1165,8 @@
       "Chethan's verdict (genuine / false positive)",
       "| False positive |",
       "## Chethan's predictions: found or missed",
-      "**Missed as a finding.**"
+      "**Missed as a finding.**",
+      "| 1 | Chethan's one real approval cleared two filter-rejected postings"
     ],
     "result": "ok",
     "problems": []
@@ -1168,7 +1182,8 @@
       "Chethan's verdict (genuine / false positive)",
       "| False positive |",
       "## Chethan's predictions: found or missed",
-      "**Missed as a finding.**"
+      "**Missed as a finding.**",
+      "| 1 | Chethan's one real approval cleared two filter-rejected postings"
     ],
     "result": "ok",
     "problems": []
@@ -1207,7 +1222,8 @@
     "opened": "file on disk",
     "phrases": [
       "executed through Claude Code rather than my own terminal",
-      "The assignment text arrived last"
+      "The assignment text arrived last",
+      "I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it"
     ],
     "result": "ok",
     "problems": []
@@ -1221,6 +1237,216 @@
     "phrases": [
       "OPEN 1: check 3",
       "OPEN 2: evaluation item 6"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "JS3 README",
+    "link": "../../js3-filter-tool-score/README.md",
+    "target": "../js3-filter-tool-score/README.md",
+    "opened": "file on disk",
+    "phrases": [
+      "of 163 postings collected on 26 November 2026, the filter kept 0"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "JS4 README",
+    "link": "../../js4-plan-evidence-memory/README.md",
+    "target": "../js4-plan-evidence-memory/README.md",
+    "opened": "file on disk",
+    "phrases": [
+      "## Language and toolchain",
+      "remembers job postings",
+      "**0 postings were relevant on either day.**"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "the proposal",
+    "link": "../runs/20261212T093632Z/proposal.md",
+    "target": "runs/20261212T093632Z/proposal.md",
+    "opened": "file on disk",
+    "phrases": [
+      "| Sr. Software Engineer | relevant | 0.1 |",
+      "Scores are a model judgment",
+      "b2c6a04c",
+      "d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "my refusal",
+    "link": "../state/approvals/20261212T093632Z.jsonl",
+    "target": "state/approvals/20261212T093632Z.jsonl",
+    "opened": "file on disk",
+    "phrases": [
+      "\"decision\": \"refuse\"",
+      "Stack mismatch"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "JS4 sign-off",
+    "link": "../../js4-plan-evidence-memory/SIGNOFF.md",
+    "target": "../js4-plan-evidence-memory/SIGNOFF.md",
+    "opened": "file on disk",
+    "phrases": [
+      "Signed: Chethan Gowda GT, Dec 6 2026",
+      "By hand (Dec 6, browser)",
+      "All 4 showed the job as gone",
+      "The live one closed after the Dec 4 run",
+      "both come from the same vendor's API"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "finding 1",
+    "link": "../review/REVIEW.md#findings",
+    "target": "review/REVIEW.md",
+    "opened": "file on disk",
+    "phrases": [
+      "## Findings",
+      "Chethan's verdict (genuine / false positive)",
+      "| False positive |",
+      "## Chethan's predictions: found or missed",
+      "**Missed as a finding.**",
+      "| 1 | Chethan's one real approval cleared two filter-rejected postings"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "FRICTIONAL",
+    "link": "../FRICTIONAL.md",
+    "target": "FRICTIONAL.md",
+    "opened": "file on disk",
+    "phrases": [
+      "executed through Claude Code rather than my own terminal",
+      "The assignment text arrived last",
+      "I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "a replay",
+    "link": "../controlled-failure/REPLAY-after-fix.json",
+    "target": "controlled-failure/REPLAY-after-fix.json",
+    "opened": "file on disk",
+    "phrases": [
+      "\"replay_decision\": \"refuse\"",
+      "REPLAY"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "EVALUATION.md",
+    "link": "../evaluation/EVALUATION.md",
+    "target": "evaluation/EVALUATION.md",
+    "opened": "file on disk",
+    "phrases": [
+      "Skip rate: 7/7",
+      "SYNTHETIC-6-from-5990250"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "FILTER_NOTES.md",
+    "link": "../FILTER_NOTES.md",
+    "target": "FILTER_NOTES.md",
+    "opened": "file on disk",
+    "phrases": [
+      "OPEN 1: check 3",
+      "OPEN 2: evaluation item 6"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "the liveness re-checks in the gate",
+    "link": "05-gates.md",
+    "target": "packet/05-gates.md",
+    "opened": "file on disk",
+    "phrases": [
+      "# 5. Gates"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "the claim graph",
+    "link": "../evidence/CLAIMS.md",
+    "target": "evidence/CLAIMS.md",
+    "opened": "file on disk",
+    "phrases": [
+      "25 claims are supported",
+      "| R8 |",
+      "Orphan claim removed"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "the link check",
+    "link": "LINKS.md",
+    "target": "packet/LINKS.md",
+    "opened": "file on disk",
+    "phrases": [
+      "# Packet link check",
+      "## All links"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "the proposal",
+    "link": "../runs/20261212T093632Z/proposal.md",
+    "target": "runs/20261212T093632Z/proposal.md",
+    "opened": "file on disk",
+    "phrases": [
+      "| Sr. Software Engineer | relevant | 0.1 |",
+      "Scores are a model judgment",
+      "b2c6a04c",
+      "d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/10-transfer-reflection.md",
+    "text": "JS4 sign-off",
+    "link": "../../js4-plan-evidence-memory/SIGNOFF.md",
+    "target": "../js4-plan-evidence-memory/SIGNOFF.md",
+    "opened": "file on disk",
+    "phrases": [
+      "Signed: Chethan Gowda GT, Dec 6 2026",
+      "By hand (Dec 6, browser)",
+      "All 4 showed the job as gone",
+      "The live one closed after the Dec 4 run",
+      "both come from the same vendor's API"
     ],
     "result": "ok",
     "problems": []
@@ -1346,6 +1572,8 @@
     "target": "runs/20261212T093632Z/proposal.md",
     "opened": "file on disk",
     "phrases": [
+      "| Sr. Software Engineer | relevant | 0.1 |",
+      "Scores are a model judgment",
       "b2c6a04c",
       "d9f95ccdc35d12525373c1268c24e9d11debca5c5abb09890dd397737a642b97"
     ],
