@@ -9,7 +9,7 @@ The main points so far:
 - The evaluation set skipped all 7 postings, but one trick (a sales job renamed "Software Engineer") got past 5 of the 6 filter checks.
 - Several small bugs were found by running things, and they are listed with their fixes.
 
-Entries 2–8 were drafted by Claude Code from the commits and are mine to edit.
+Entries 1 and 12 record my own statements. The other entries were drafted by Claude Code from the commits and are mine to edit.
 
 ## Log
 
@@ -26,3 +26,4 @@ Entries 2–8 were drafted by Claude Code from the commits and are mine to edit.
 | 9 | **Claude Code wrote a commit hash it had not looked up** (`ec5b0c4`) into entry 1 of this file. | Caught before commit by running `git log`: the real commit is `3720a2a`. | Fixed before commit. A number nobody looked up is exactly what the claim graph exists to catch. | `8f6b4a1` |
 | 10 | **Claude Code wrote "about 900 lines of Python"** in the packet's artifact page without counting. | `wc -l gate/*.py` gave 1,167. | Fixed before commit, with the count's method and date. | `665dcdb` |
 | 11 | **Evidence cited to a file that does not hold it.** FILTER_NOTES said the check-3 note "not a Senior/Lead title" was in the run's `trace.jsonl`; the trace stores only failed checks. The note came from re-running the filter in the session. | Found while listing phrases for the link check; `grep` found 0 matches in the trace. | Made a real record (`evidence/filter-checks-b2c6a04c.txt`) and re-cited it. The claim graph (`01a9b68`) did not catch this, because FILTER_NOTES is not in the final report it checks. | `96f73b9` |
+| 12 | **I approved the recovery shortlist knowing both postings were rejected, and the gate acted on it** (review finding 1). I approved it because it only exercised the recovery path; the gate should not have acted. The gate refused only when a posting's verdict *changed*, never when it was `rejected`, although APPROVAL.md §4 says a shortlisted posting that fails a check is refused. Claude wrote the gate and its tests, and no test covered this. | Failing tests first (`cdc5102`: the old gate said `act` and `defer`), then the fix (`4acef2c`, 132 tests pass). Re-running `gate.check` on Dec 14 refused, but only because my approval had expired, so it re-checked nothing. A labeled REPLAY of the Dec 12 decision with the fixed gate refused both postings as rejected (2 live Lever calls). | Fixed. The Dec 12 `state/approved/` file stays as the record of the act that should not have happened. | `cdc5102`, `4acef2c`, `state/decisions/SYNTHETIC-recovery-20261212T093632Z.jsonl`, `controlled-failure/REPLAY-after-fix.json`, `review/REVIEW.md` #1 |
