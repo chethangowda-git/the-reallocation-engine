@@ -5,8 +5,10 @@ proposal he reviewed. The record is appended to state/approvals/<id>.jsonl (appe
 reads the last line). If the typed fingerprint is not the proposal's fingerprint, nothing is written.
 
 The name is recorded as typed; the gate (gate.check) decides whether it is Chethan. This command
-cannot mark an approval SIMULATED: only the labeled demos do that, and the gate never lets a
-SIMULATED approval count on a REAL proposal.
+cannot mark an approval SIMULATED: only the labeled demos do that. The gate refuses a SIMULATED
+approval on a proposal whose label is not SYNTHETIC, but the label is not part of the fingerprint,
+so a REAL proposal relabeled SYNTHETIC would let a SIMULATED approval count (review finding 6,
+not fixed).
 """
 
 import argparse

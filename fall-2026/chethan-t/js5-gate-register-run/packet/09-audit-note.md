@@ -50,7 +50,7 @@ My verdicts, given on Dec 14, 2026, typed in the Claude Code chat and written in
 | 3 | No decision, audit note, README, SOURCES or SIGNOFF | Genuine | Answered by this note and the decision (10), written Dec 14; README, SOURCES and SIGNOFF follow as drafts |
 | 4 | The controlled failure's 404 had already been seen before the prediction | Genuine | No change |
 | 5 | "Only Chethan can approve" is a string comparison | Genuine | No change |
-| 6 | A real shortlist relabelled SYNTHETIC lets a simulated approval count | Genuine | The packet's wording corrected (`887ad38`). **The bypass is not fixed** (FRICTIONAL 13) |
+| 6 | A real shortlist relabelled SYNTHETIC lets a simulated approval count | Genuine | The packet's wording (`887ad38`) and the `gate/approve.py` docstring corrected. **The bypass is not fixed** (FRICTIONAL 13) |
 | 7 | The fit score decides which 10 postings I see | Genuine | No change |
 | 8 | "Not yet" and "someone else" never ran on real data | Genuine in part | No change |
 | 9 | The register left out posting text sent to Anthropic | Genuine | REGISTER.md and the action-surface map updated (`eae0e49`) |
