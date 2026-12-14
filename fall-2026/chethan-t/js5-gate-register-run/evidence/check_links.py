@@ -81,6 +81,9 @@ EXPECT = {
                          "## Chethan's predictions: found or missed", "**Missed as a finding.**",
                          "| 1 | Chethan's one real approval cleared two filter-rejected postings"],
     "packet/LINKS.md": ["# Packet link check", "## All links"],
+    "README.md": ["# Job-Search Agent 5: gate, register, run", "## Exact commands", "## What ran"],
+    "SOURCES.md": ["# SOURCES: Job-Search Agent 5", "## What Claude contributed"],
+    "SIGNOFF.md": ["Sign-off — Job-Search Agent 5", "Cleared by:", "Not checked:", "Signed or withheld:"],
     "review/CHECKS.txt": ["read-only checks of the review's findings"],
 }
 for n, t in [(1, "Brief"), (2, "Data boundary"), (3, "Action-surface map"), (4, "Plan"), (5, "Gates"),

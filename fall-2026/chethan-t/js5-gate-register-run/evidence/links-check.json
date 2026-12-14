@@ -263,6 +263,48 @@
     "problems": []
   },
   {
+    "doc": "packet/01-brief.md",
+    "text": "README.md",
+    "link": "../README.md",
+    "target": "README.md",
+    "opened": "file on disk",
+    "phrases": [
+      "# Job-Search Agent 5: gate, register, run",
+      "## Exact commands",
+      "## What ran"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/01-brief.md",
+    "text": "SOURCES.md",
+    "link": "../SOURCES.md",
+    "target": "SOURCES.md",
+    "opened": "file on disk",
+    "phrases": [
+      "# SOURCES: Job-Search Agent 5",
+      "## What Claude contributed"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/01-brief.md",
+    "text": "SIGNOFF.md",
+    "link": "../SIGNOFF.md",
+    "target": "SIGNOFF.md",
+    "opened": "file on disk",
+    "phrases": [
+      "Sign-off — Job-Search Agent 5",
+      "Cleared by:",
+      "Not checked:",
+      "Signed or withheld:"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
     "doc": "packet/02-data-boundary.md",
     "text": "REGISTER.md",
     "link": "../REGISTER.md",
@@ -1088,6 +1130,48 @@
     "problems": []
   },
   {
+    "doc": "packet/08-artifact.md",
+    "text": "README.md",
+    "link": "../README.md",
+    "target": "README.md",
+    "opened": "file on disk",
+    "phrases": [
+      "# Job-Search Agent 5: gate, register, run",
+      "## Exact commands",
+      "## What ran"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/08-artifact.md",
+    "text": "SOURCES.md",
+    "link": "../SOURCES.md",
+    "target": "SOURCES.md",
+    "opened": "file on disk",
+    "phrases": [
+      "# SOURCES: Job-Search Agent 5",
+      "## What Claude contributed"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/08-artifact.md",
+    "text": "SIGNOFF.md",
+    "link": "../SIGNOFF.md",
+    "target": "SIGNOFF.md",
+    "opened": "file on disk",
+    "phrases": [
+      "Sign-off — Job-Search Agent 5",
+      "Cleared by:",
+      "Not checked:",
+      "Signed or withheld:"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
     "doc": "packet/09-audit-note.md",
     "text": "list with sha256",
     "link": "../review/REVIEW_INPUTS.txt",
@@ -1167,6 +1251,48 @@
       "## Chethan's predictions: found or missed",
       "**Missed as a finding.**",
       "| 1 | Chethan's one real approval cleared two filter-rejected postings"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "README.md",
+    "link": "../README.md",
+    "target": "README.md",
+    "opened": "file on disk",
+    "phrases": [
+      "# Job-Search Agent 5: gate, register, run",
+      "## Exact commands",
+      "## What ran"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "SOURCES.md",
+    "link": "../SOURCES.md",
+    "target": "SOURCES.md",
+    "opened": "file on disk",
+    "phrases": [
+      "# SOURCES: Job-Search Agent 5",
+      "## What Claude contributed"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "SIGNOFF.md",
+    "link": "../SIGNOFF.md",
+    "target": "SIGNOFF.md",
+    "opened": "file on disk",
+    "phrases": [
+      "Sign-off — Job-Search Agent 5",
+      "Cleared by:",
+      "Not checked:",
+      "Signed or withheld:"
     ],
     "result": "ok",
     "problems": []

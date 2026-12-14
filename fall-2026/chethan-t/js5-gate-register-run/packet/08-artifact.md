@@ -34,4 +34,4 @@ python3 evidence/check_claims.py                             # rebuild the claim
 
 ## Toolchain
 
-Python 3.13.9, pytest 8.4.2, Claude Code (`claude -p`, model `claude-sonnet-5-5`, only for the fit score), macOS. The same as [JS4 README.md](../../js4-plan-evidence-memory/README.md), "Language and toolchain".
+Python 3.13.9, pytest 8.4.2, Claude Code (`claude -p`, model `claude-sonnet-5-5`, only for the fit score), macOS. The same as [JS4 README.md](../../js4-plan-evidence-memory/README.md), "Language and toolchain". Exact versions, every command and what ran: [README.md](../README.md). Where each part came from: [SOURCES.md](../SOURCES.md). What was and was not checked: [SIGNOFF.md](../SIGNOFF.md).

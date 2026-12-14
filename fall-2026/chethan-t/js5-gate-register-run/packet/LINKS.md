@@ -4,8 +4,8 @@
 
 This page shows that every link in the packet was opened and says what the packet claims it says. A link is a claim, so each one was checked for three things: the file exists, the named section exists, and the words that back the claim are in the file. Read it before trusting a link.
 
-- **119 links** to **60 distinct targets** were opened.
-- **119 passed, 0 failed.** No link failed.
+- **128 links** to **63 distinct targets** were opened.
+- **128 passed, 0 failed.** No link failed.
 - The JS1 link points to the course repository on GitHub; it was opened from the local copy of that branch, not from GitHub.
 
 ## Run record
@@ -41,6 +41,9 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/01-brief.md | 8 Artifact | `08-artifact.md` | “# 8. Artifact” | ok |
 | packet/01-brief.md | 9 Audit note | `09-audit-note.md` | “# 9. Audit note” | ok |
 | packet/01-brief.md | 10 Transfer reflection | `10-transfer-reflection.md` | “# 10. Decision and transfer reflection” | ok |
+| packet/01-brief.md | README.md | `../README.md` | “# Job-Search Agent 5: gate, register, run”; “## Exact commands”; “## What ran” | ok |
+| packet/01-brief.md | SOURCES.md | `../SOURCES.md` | “# SOURCES: Job-Search Agent 5”; “## What Claude contributed” | ok |
+| packet/01-brief.md | SIGNOFF.md | `../SIGNOFF.md` | “Sign-off — Job-Search Agent 5”; “Cleared by:”; “Not checked:”; “Signed or withheld:” | ok |
 | packet/02-data-boundary.md | REGISTER.md | `../REGISTER.md` | “## Data”; “## Never”; “## Deferral case”; “`PAUSE` file” | ok |
 | packet/02-data-boundary.md | JS2 PERMISSIONS.md | `../../js2-loop-tools-diff/PERMISSIONS.md` | “boards-api.greenhouse.io”; “api.lever.co”; “write only to state and jobs” | ok |
 | packet/02-data-boundary.md | gate/redact.py | `../gate/redact.py` | “Known limit”; “def redact(” | ok |
@@ -103,12 +106,18 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/08-artifact.md | gate/demos.py | `../gate/demos.py` | “def controlled_failure”; “def changed_posting” | ok |
 | packet/08-artifact.md | JS3 FILTER.md | `../../js3-filter-tool-score/FILTER.md` | “Persona: Arjun Mehta”; “Version: v1.4”; “Senior" or "Lead"” | ok |
 | packet/08-artifact.md | JS4 README.md | `../../js4-plan-evidence-memory/README.md` | “## Language and toolchain”; “remembers job postings”; “**0 postings were relevant on either day.**” | ok |
+| packet/08-artifact.md | README.md | `../README.md` | “# Job-Search Agent 5: gate, register, run”; “## Exact commands”; “## What ran” | ok |
+| packet/08-artifact.md | SOURCES.md | `../SOURCES.md` | “# SOURCES: Job-Search Agent 5”; “## What Claude contributed” | ok |
+| packet/08-artifact.md | SIGNOFF.md | `../SIGNOFF.md` | “Sign-off — Job-Search Agent 5”; “Cleared by:”; “Not checked:”; “Signed or withheld:” | ok |
 | packet/09-audit-note.md | list with sha256 | `../review/REVIEW_INPUTS.txt` | “52 files, nothing else”; “09-audit-note.md is the stub from commit 665dcdb” | ok |
 | packet/09-audit-note.md | REVIEW_PROMPT.txt | `../review/REVIEW_PROMPT.txt` | “You have not seen it before.” | ok |
 | packet/09-audit-note.md | REVIEW_RAW.md | `../review/REVIEW_RAW.md` | “I found 17 problems”; “the write-policy mismatch” | ok |
 | packet/09-audit-note.md | the findings table in REVIEW.md | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**”; “/ 1 / Chethan's one real approval cleared two filter-rejected postings” | ok |
 | packet/09-audit-note.md | CHECKS.txt | `../review/CHECKS.txt` | “read-only checks of the review's findings” | ok |
 | packet/09-audit-note.md | REVIEW.md | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**”; “/ 1 / Chethan's one real approval cleared two filter-rejected postings” | ok |
+| packet/09-audit-note.md | README.md | `../README.md` | “# Job-Search Agent 5: gate, register, run”; “## Exact commands”; “## What ran” | ok |
+| packet/09-audit-note.md | SOURCES.md | `../SOURCES.md` | “# SOURCES: Job-Search Agent 5”; “## What Claude contributed” | ok |
+| packet/09-audit-note.md | SIGNOFF.md | `../SIGNOFF.md` | “Sign-off — Job-Search Agent 5”; “Cleared by:”; “Not checked:”; “Signed or withheld:” | ok |
 | packet/09-audit-note.md | REVIEW.md | `../review/REVIEW.md#chethans-predictions-found-or-missed` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**”; “/ 1 / Chethan's one real approval cleared two filter-rejected postings” | ok |
 | packet/09-audit-note.md | The packet brief | `01-brief.md` | “# 1. Brief” | ok |
 | packet/09-audit-note.md | the claim graph | `../evidence/CLAIMS.md` | “25 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
