@@ -20,7 +20,7 @@ Of 26 claims in the final report, 21 are supported by a record that gives the sa
 | Controlled failure | [controlled-failure/RESULT.md](../controlled-failure/RESULT.md) |
 | Changed-posting demo (SYNTHETIC, SIMULATED) | [demos/changed-posting/RESULT.md](../demos/changed-posting/RESULT.md) |
 | Test run record (130 passed) | [evidence/tests-20261214T010612Z.txt](../evidence/tests-20261214T010612Z.txt) |
-| Run log entries | [logs/RUN_LOG.md](../../../../logs/RUN_LOG.md) |
+| Run log entries | [logs/runs/fall-2026-chethangowda-git-1.md](../../../../logs/runs/fall-2026-chethangowda-git-1.md) (moved from `logs/RUN_LOG.md` on Dec 14; see FRICTIONAL 15) |
 
 ## Reused from JS4
 

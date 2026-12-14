@@ -1,7 +1,7 @@
 """`python3 evidence/check_claims.py`: the claim-to-evidence graph, recomputed from the files.
 
 Every claim made in the Phase 1 final report (Claude Code's step-6 report to Chethan, Dec 12) and in
-the Dec 12 RUN_LOG entries is listed with the file that should support it. Each claim is recomputed
+the Dec 12 run-log entries (now in logs/runs/fall-2026-chethangowda-git-1.md) is listed with the file that should support it. Each claim is recomputed
 from that file (no network) and gets a status:
   SUPPORTED    the record exists and the recomputed value equals the claim
   QUALIFIED    a record exists but supports only a narrower wording (given)
@@ -194,7 +194,7 @@ def render(C, removed):
          f"- {count['MISMATCH']} claims disagree with their record.",
          f"- **{len(removed)} orphan claim was removed** from the report (shown struck through below).", "",
          "## Run record", "", "| | |", "|---|---|", "| Command | `python3 evidence/check_claims.py` (no network) |",
-         "| Claims from | Claude Code's step-6 report to Chethan (Dec 12) and the Dec 12 RUN_LOG entries |",
+         "| Claims from | Claude Code's step-6 report to Chethan (Dec 12) and the Dec 12 run-log entries (now in logs/runs/fall-2026-chethangowda-git-1.md) |",
          "| Machine output | `evidence/claims-check.json` |", "",
          "## Graph", "", "Each row: claim → record (file and field) → value recomputed from that record → status.", "",
          "| Id | Claim | Record | Recomputed from the record | Status |", "|---|---|---|---|---|"]

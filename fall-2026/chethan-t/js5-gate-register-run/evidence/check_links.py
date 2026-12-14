@@ -66,7 +66,7 @@ EXPECT = {
     "evaluation/EVALUATION.md": ["Skip rate: 7/7", "SYNTHETIC-6-from-5990250"],
     "evidence/CLAIMS.md": ["21 claims are supported", "| R8 |", "Orphan claim removed"],
     "evidence/tests-20261214T010612Z.txt": ["130 passed"],
-    "../../../logs/RUN_LOG.md": ["INFO 7375 JS5 gate"],
+    "../../../logs/runs/fall-2026-chethangowda-git-1.md": ["INFO 7375 JS5 gate"],
 }
 for n, t in [(1, "Brief"), (2, "Data boundary"), (3, "Action-surface map"), (4, "Plan"), (5, "Gates"),
              (6, "Premortem"), (7, "Evidence"), (8, "Artifact"), (9, "Audit note"), (10, "Decision and transfer reflection")]:

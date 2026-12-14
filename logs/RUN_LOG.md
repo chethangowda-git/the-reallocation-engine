@@ -89,26 +89,3 @@ Day 2 `20261204T053325Z`: 87 postings, 0 relevant, 87 remembered postings gone b
 (stale write rejected without the trigger). 57 tests pass. Open: the request budget grows with
 every posting ever seen; edge 4→5 does not block an all-"cannot tell" run. Gate: sign-off
 unsigned.
-
-### 2026-12-12 — INFO 7375 JS5 gate · evaluation set, real run, controlled failure
-Folder `fall-2026/chethan-t/js5-gate-register-run/` (branch `js5-chethan-t`, not pushed). JS4
-agent copied unchanged (sha256 identical) plus `gate/` implementing APPROVAL.md v1 and
-REGISTER.md; 130 tests pass (57 JS4 + 73 gate; 5 deliberate mutations each caught).
-Evaluation set (09:36Z): skip rate 7/7, 0 fooled; item 6 (SYNTHETIC sales job retitled
-"Software Engineer") passed checks 1–5 and was stopped only by check 6; items 1, 4, 5 answered
-404; network 5/200. Real run `20261212T093632Z`: 77 postings (atlassp 4, hubspotjobs 51,
-analyticpartners 22), all 6 edges pass, network 82/200, claude 1/50; 4 emails removed before
-saving; REAL proposal of 1 (analyticpartners b2c6a04c "Sr. Software Engineer", fit 0.1, model
-judgment), fingerprint d9f95ccd…7a642b97, NOT approved. Controlled failure (09:37Z): SYNTHETIC
-shortlist with HubSpot 5831802 + SIMULATED approval → gate refused (404), as predicted in the
-committed PREDICTION.md; recovery proposal prepared, not approved. Open: FILTER check 3 does not
-fire on "Sr." titles; check 1 trusts the title alone. Gate: Chethan approves or refuses both
-proposals; ASSIGNMENT.md not yet provided.
-
-### 2026-12-12 — INFO 7375 JS5 gate · Chethan's gate decisions
-Real proposal `20261212T093632Z` (fingerprint d9f95ccd…7a642b97): **refused** by Chethan at
-10:31:57Z (stack mismatch, team-lead role, Master's required); `gate.check` → refuse, 0 network,
-nothing written to `state/approved/`. Recovery `SYNTHETIC-recovery-20261212T093632Z`
-(07c29fa9…28976a70): **approved** by Chethan at 10:32:09Z; `gate.check` re-checked both postings
-through the Lever API (2/200), live and unchanged → act, `state/approved/` written. Chethan typed
-the commands; Claude Code executed them in its session (recorded in FRICTIONAL.md).
