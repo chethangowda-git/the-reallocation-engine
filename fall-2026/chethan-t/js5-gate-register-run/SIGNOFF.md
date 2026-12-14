@@ -82,7 +82,8 @@ Not checked:  1. Finding 2, not fixed: the evaluation set has no posting that sh
                  not review (finding 5).
               5. No human reviewer: the only review was a Claude session of the same model family that
                  wrote the code. No classmate or TA looked at this work.
-              6. The tests and the code have the same author (Claude). Finding 1 passed all 130 tests.
+              6. The finding-1 bug (the gate acting on rejected postings) passed all 130 tests that existed
+                 at the time; only the outside review caught it.
               7. The 5 mutation checks and the Dec 12 conformance run on 65 files left no saved output
                  (claims B4 and B5, unsupported).
               8. Deferral and DSO escalation never ran on a real or evaluation posting, only in tests
