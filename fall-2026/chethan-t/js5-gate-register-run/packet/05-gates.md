@@ -4,7 +4,7 @@
 
 This lists every point where the agent had to stop for a person, who cleared it, and the record that shows it. Read it to tell a human decision from a simulated one.
 
-Two real human decisions were made in Job-Search Agent 5, both by Chethan on Dec 12: he refused the real shortlist and approved the recovery shortlist. Two other approvals were simulated by demo code to test the gate, and they are labeled so; the gate never lets a simulated approval count on a real shortlist. The final sign-off has not been given yet.
+Two real human decisions were made in Job-Search Agent 5, both by Chethan on Dec 12: he refused the real shortlist and approved the recovery shortlist. Two other approvals were simulated by demo code to test the gate, and they are labeled so. The gate refuses a simulated approval on a proposal labeled REAL, but the label is not part of the fingerprint: if a real proposal's label were edited to SYNTHETIC, a simulated approval would count (review finding 6, reproduced in memory; not fixed). The final sign-off has not been given yet.
 
 ## The approval gate
 
