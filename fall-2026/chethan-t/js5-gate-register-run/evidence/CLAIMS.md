@@ -50,7 +50,7 @@ Each row: claim → record (file and field) → value recomputed from that recor
 | B3 | 130 tests pass | `tests-20261214T010612Z.txt` | 130 passed in 2.67s (ran 2026-12-14T01:06:12Z: python3 -m pytest -q tests) | **SUPPORTED** |
 | B4 | 5 deliberate mutations of the gate were each caught by at least one test | `none (scratch copy, output not saved)` | no record in the repository | **UNSUPPORTED** |
 | B5 | The conformance check passed on 65 files | `none (output not saved)` | no record in the repository | **UNSUPPORTED** |
-| X1 | After the finding-1 fix, 132 tests pass | `tests-20261214T014847Z.txt` | 132 passed in 2.67s (ran 2026-12-14T01:48:47Z: python3 -m pytest -q tests) | **SUPPORTED** |
+| X1 | After the finding-1 fix, 132 tests pass | `tests-20261214T023232Z.txt` | 132 passed in 2.66s (ran 2026-12-14T02:32:32Z: python3 -m pytest -q tests) | **SUPPORTED** |
 | X2 | gate.check on the recovery on Dec 14 refused because Chethan's approval had expired (0 network) | `state/decisions/SYNTHETIC-recovery-20261212T093632Z.jsonl (Dec 14 line)` | [('2026-12-14T01:42:47Z', 'refuse', '0/200', 'expired: approved 2026-12-12T1')] | **SUPPORTED** |
 | X3 | A labeled REPLAY of the Dec 12 decision with the fixed gate refused both postings as filter-rejected (2 network) | `controlled-failure/REPLAY-after-fix.json` | label starts 'REPLAY:'; clock 2026-12-12T10:32:13Z; original act; replay refuse; ['refuse', 'refuse']; network 2/200 | **SUPPORTED** |
 | X4 | The JS5 run-log entries were moved out of logs/RUN_LOG.md, which is back to its state before 9958368 | `git diff 9958368^ -- logs/RUN_LOG.md; logs/runs/fall-2026-chethangowda-git-1.md` | RUN_LOG.md diff empty: True; Dec 12 entries in the new file: 2 | **SUPPORTED** |
