@@ -69,6 +69,12 @@ EXPECT = {
     "evidence/tests-20261214T014847Z.txt": ["132 passed"],
     "controlled-failure/REPLAY-after-fix.json": ["\"replay_decision\": \"refuse\"", "REPLAY"],
     "../../../logs/runs/fall-2026-chethangowda-git-1.md": ["INFO 7375 JS5 gate"],
+    "review/REVIEW_INPUTS.txt": ["52 files, nothing else", "09-audit-note.md is the stub from commit 665dcdb"],
+    "review/REVIEW_PROMPT.txt": ["You have not seen it before."],
+    "review/REVIEW_RAW.md": ["I found 17 problems", "the write-policy mismatch"],
+    "review/REVIEW.md": ["## Findings", "Chethan's verdict (genuine / false positive)", "| False positive |",
+                         "## Chethan's predictions: found or missed", "**Missed as a finding.**"],
+    "review/CHECKS.txt": ["read-only checks of the review's findings"],
 }
 for n, t in [(1, "Brief"), (2, "Data boundary"), (3, "Action-surface map"), (4, "Plan"), (5, "Gates"),
              (6, "Premortem"), (7, "Evidence"), (8, "Artifact"), (9, "Audit note"), (10, "Decision and transfer reflection")]:

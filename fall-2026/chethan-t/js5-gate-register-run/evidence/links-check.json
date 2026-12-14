@@ -1077,6 +1077,104 @@
   },
   {
     "doc": "packet/09-audit-note.md",
+    "text": "list with sha256",
+    "link": "../review/REVIEW_INPUTS.txt",
+    "target": "review/REVIEW_INPUTS.txt",
+    "opened": "file on disk",
+    "phrases": [
+      "52 files, nothing else",
+      "09-audit-note.md is the stub from commit 665dcdb"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "REVIEW_PROMPT.txt",
+    "link": "../review/REVIEW_PROMPT.txt",
+    "target": "review/REVIEW_PROMPT.txt",
+    "opened": "file on disk",
+    "phrases": [
+      "You have not seen it before."
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "REVIEW_RAW.md",
+    "link": "../review/REVIEW_RAW.md",
+    "target": "review/REVIEW_RAW.md",
+    "opened": "file on disk",
+    "phrases": [
+      "I found 17 problems",
+      "the write-policy mismatch"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "the findings table in REVIEW.md",
+    "link": "../review/REVIEW.md#findings",
+    "target": "review/REVIEW.md",
+    "opened": "file on disk",
+    "phrases": [
+      "## Findings",
+      "Chethan's verdict (genuine / false positive)",
+      "| False positive |",
+      "## Chethan's predictions: found or missed",
+      "**Missed as a finding.**"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "CHECKS.txt",
+    "link": "../review/CHECKS.txt",
+    "target": "review/CHECKS.txt",
+    "opened": "file on disk",
+    "phrases": [
+      "read-only checks of the review's findings"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "REVIEW.md",
+    "link": "../review/REVIEW.md#findings",
+    "target": "review/REVIEW.md",
+    "opened": "file on disk",
+    "phrases": [
+      "## Findings",
+      "Chethan's verdict (genuine / false positive)",
+      "| False positive |",
+      "## Chethan's predictions: found or missed",
+      "**Missed as a finding.**"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
+    "text": "REVIEW.md",
+    "link": "../review/REVIEW.md#chethans-predictions-found-or-missed",
+    "target": "review/REVIEW.md",
+    "opened": "file on disk",
+    "phrases": [
+      "## Findings",
+      "Chethan's verdict (genuine / false positive)",
+      "| False positive |",
+      "## Chethan's predictions: found or missed",
+      "**Missed as a finding.**"
+    ],
+    "result": "ok",
+    "problems": []
+  },
+  {
+    "doc": "packet/09-audit-note.md",
     "text": "The packet brief",
     "link": "01-brief.md",
     "target": "packet/01-brief.md",

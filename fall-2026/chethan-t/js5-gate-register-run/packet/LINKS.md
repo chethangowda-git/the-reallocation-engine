@@ -4,8 +4,8 @@
 
 This page shows that every link in the packet was opened and says what the packet claims it says. A link is a claim, so each one was checked for three things: the file exists, the named section exists, and the words that back the claim are in the file. Read it before trusting a link.
 
-- **97 links** to **53 distinct targets** were opened.
-- **97 passed, 0 failed.** No link failed.
+- **104 links** to **58 distinct targets** were opened.
+- **104 passed, 0 failed.** No link failed.
 - The JS1 link points to the course repository on GitHub; it was opened from the local copy of that branch, not from GitHub.
 
 ## Run record
@@ -103,6 +103,13 @@ This page shows that every link in the packet was opened and says what the packe
 | packet/08-artifact.md | gate/demos.py | `../gate/demos.py` | “def controlled_failure”; “def changed_posting” | ok |
 | packet/08-artifact.md | JS3 FILTER.md | `../../js3-filter-tool-score/FILTER.md` | “Persona: Arjun Mehta”; “Version: v1.4”; “Senior" or "Lead"” | ok |
 | packet/08-artifact.md | JS4 README.md | `../../js4-plan-evidence-memory/README.md` | “## Language and toolchain”; “remembers job postings” | ok |
+| packet/09-audit-note.md | list with sha256 | `../review/REVIEW_INPUTS.txt` | “52 files, nothing else”; “09-audit-note.md is the stub from commit 665dcdb” | ok |
+| packet/09-audit-note.md | REVIEW_PROMPT.txt | `../review/REVIEW_PROMPT.txt` | “You have not seen it before.” | ok |
+| packet/09-audit-note.md | REVIEW_RAW.md | `../review/REVIEW_RAW.md` | “I found 17 problems”; “the write-policy mismatch” | ok |
+| packet/09-audit-note.md | the findings table in REVIEW.md | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**” | ok |
+| packet/09-audit-note.md | CHECKS.txt | `../review/CHECKS.txt` | “read-only checks of the review's findings” | ok |
+| packet/09-audit-note.md | REVIEW.md | `../review/REVIEW.md#findings` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**” | ok |
+| packet/09-audit-note.md | REVIEW.md | `../review/REVIEW.md#chethans-predictions-found-or-missed` | “## Findings”; “Chethan's verdict (genuine / false positive)”; “/ False positive /”; “## Chethan's predictions: found or missed”; “**Missed as a finding.**” | ok |
 | packet/09-audit-note.md | The packet brief | `01-brief.md` | “# 1. Brief” | ok |
 | packet/09-audit-note.md | the claim graph | `../evidence/CLAIMS.md` | “25 claims are supported”; “/ R8 /”; “Orphan claim removed” | ok |
 | packet/09-audit-note.md | FRICTIONAL.md | `../FRICTIONAL.md` | “executed through Claude Code rather than my own terminal”; “The assignment text arrived last” | ok |
