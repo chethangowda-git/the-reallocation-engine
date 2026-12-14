@@ -47,7 +47,7 @@ My verdicts, given on Dec 14, 2026, typed in the Claude Code chat and written in
 |---|---|---|---|
 | 1 | The gate acted on two postings the filter had rejected | Genuine | **Fixed.** Failing tests first (`cdc5102`), then the fix (`4acef2c`). A labelled replay of the Dec 12 decision with the fixed gate refused both postings. |
 | 2 | The evaluation set has no postings that should be kept | Genuine | **Not fixed** (FRICTIONAL 14) |
-| 3 | No decision, audit note, README, SOURCES or SIGNOFF | Genuine | Answered by this note and the decision (10), written Dec 14, and by [README.md](../README.md), [SOURCES.md](../SOURCES.md) and [SIGNOFF.md](../SIGNOFF.md), drafted Dec 14 and linked from the brief. SIGNOFF is not signed. |
+| 3 | No decision, audit note, README, SOURCES or SIGNOFF | Genuine | Answered by this note and the decision (10), written Dec 14, and by [README.md](../README.md), [SOURCES.md](../SOURCES.md) and [SIGNOFF.md](../SIGNOFF.md), drafted Dec 14 and linked from the brief. I signed SIGNOFF on Dec 14. |
 | 4 | The controlled failure's 404 had already been seen before the prediction | Genuine | No change |
 | 5 | "Only Chethan can approve" is a string comparison | Genuine | No change |
 | 6 | A real shortlist relabelled SYNTHETIC lets a simulated approval count | Genuine | The packet's wording (`887ad38`) and the `gate/approve.py` docstring corrected. **The bypass is not fixed** (FRICTIONAL 13) |

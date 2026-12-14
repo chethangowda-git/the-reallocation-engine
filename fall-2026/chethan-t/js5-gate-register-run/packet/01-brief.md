@@ -27,4 +27,4 @@ The agent watches three public job boards for a fictional international student,
 
 [2 Data boundary](02-data-boundary.md) · [3 Action-surface map](03-action-surface-map.md) · [4 Plan](04-plan.md) · [5 Gates](05-gates.md) · [6 Premortem](06-premortem.md) · [7 Evidence](07-evidence.md) · [8 Artifact](08-artifact.md) · [9 Audit note](09-audit-note.md) · [10 Transfer reflection](10-transfer-reflection.md)
 
-Beside the packet: [README.md](../README.md) (language, toolchain, exact commands, what ran) · [SOURCES.md](../SOURCES.md) (where each part came from, mine or Claude's) · [SIGNOFF.md](../SIGNOFF.md) (the sign-off, a draft, not signed)
+Beside the packet: [README.md](../README.md) (language, toolchain, exact commands, what ran) · [SOURCES.md](../SOURCES.md) (where each part came from, mine or Claude's) · [SIGNOFF.md](../SIGNOFF.md) (the sign-off, signed Dec 14)

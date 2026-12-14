@@ -8,7 +8,7 @@ Main points:
 - The gate's rules (bound to a fingerprint, a scope and an expiry; refuse, defer, or escalate to the DSO) are covered by named tests. The real run, the controlled failure and a replay also exercised them.
 - **Claude wrote all the code and all the tests.** I wrote the approval rules and the register, and made every gate decision, the review verdicts and the final decision. The tests and the code share an author, and the review showed what that costs: the gate acted on two filter-rejected postings while all 130 tests passed.
 - Two genuine review findings are not fixed, and the only reviewer was a Claude session, not a person.
-- **This is a draft by Claude Code for me to read and correct. It is not signed.** The signature line is blank on purpose.
+- Claude Code drafted this; I read it, corrected it, and **signed it on Dec 14, 2026**.
 
 ## Sign-off
 
@@ -68,7 +68,7 @@ Cleared by:   Real proposal 20261212T093632Z: refused by me (Chethan), Dec 12 10
               Review verdicts (14 genuine, 8 and 10 genuine in part, 11 false positive): me, Dec 14 (8e14133).
               The decision, NARROW: me, Dec 14 (0337996).
               I typed all of these in the Claude Code chat; Claude Code ran them as typed.
-              This sign-off: not cleared (unsigned).
+              This sign-off: signed by me, Dec 14 2026.
 Not checked:  1. Finding 2, not fixed: the evaluation set has no posting that should be kept, so a filter
                  that rejects everything also scores 7 of 7. The live filter met only 2 real postings.
               2. Finding 6, not fixed: a real proposal relabeled SYNTHETIC lets a SIMULATED approval
@@ -100,5 +100,5 @@ Not claiming: That any posting fits me: 0 were relevant in JS3 and JS4, and the 
               That the review was independent of the builder.
               That "gone" means filled or cancelled; only that the board's API returns 404 for it.
               That this works for any board other than the three watched.
-Signed or withheld:
+Signed or withheld: Signed: Chethan Gowda GT, Dec 14 2026
 ```

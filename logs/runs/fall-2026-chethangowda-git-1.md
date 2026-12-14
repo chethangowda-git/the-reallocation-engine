@@ -40,3 +40,8 @@ failing tests `cdc5102`, fix `4acef2c`; 132 tests passed after the fix). `gate.c
 refuse, approval expired, 0 network. Labeled REPLAY of the Dec 12 decision with the fix (clock set to
 10:32:13Z Dec 12, 2 live Lever calls) → refuse, both postings rejected (`controlled-failure/REPLAY-after-fix.json`).
 Not fixed: findings 2 and 6 (FRICTIONAL 13, 14). Gate: JS5 sign-off not given.
+
+### 2026-12-14 — INFO 7375 JS5 gate · sign-off
+Chethan signed SIGNOFF.md ("Signed: Chethan Gowda GT, Dec 14 2026"). Before signing: 132 tests pass
+(`evidence/tests-20261214T023757Z.txt`), claims 25 supported / 3 qualified / 2 unsupported / 0 mismatch,
+128 packet links, 0 failed. Not fixed and listed in the sign-off: review findings 2 and 6.
