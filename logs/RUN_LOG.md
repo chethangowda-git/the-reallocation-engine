@@ -104,3 +104,11 @@ shortlist with HubSpot 5831802 + SIMULATED approval → gate refused (404), as p
 committed PREDICTION.md; recovery proposal prepared, not approved. Open: FILTER check 3 does not
 fire on "Sr." titles; check 1 trusts the title alone. Gate: Chethan approves or refuses both
 proposals; ASSIGNMENT.md not yet provided.
+
+### 2026-12-12 — INFO 7375 JS5 gate · Chethan's gate decisions
+Real proposal `20261212T093632Z` (fingerprint d9f95ccd…7a642b97): **refused** by Chethan at
+10:31:57Z (stack mismatch, team-lead role, Master's required); `gate.check` → refuse, 0 network,
+nothing written to `state/approved/`. Recovery `SYNTHETIC-recovery-20261212T093632Z`
+(07c29fa9…28976a70): **approved** by Chethan at 10:32:09Z; `gate.check` re-checked both postings
+through the Lever API (2/200), live and unchanged → act, `state/approved/` written. Chethan typed
+the commands; Claude Code executed them in its session (recorded in FRICTIONAL.md).
