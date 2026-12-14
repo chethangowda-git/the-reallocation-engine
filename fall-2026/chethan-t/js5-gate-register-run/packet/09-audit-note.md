@@ -6,7 +6,16 @@ This will record what Chethan expected a reviewer to find, what the reviewer act
 
 ## 1. Chethan's predictions (before the review)
 
-[TODO: Chethan — what you expect the reviewer to find, written before the review runs.]
+Written by Chethan on Dec 13, 2026, before the review ran. Reviewer chosen: a fresh Claude given only the packet.
+
+1. Claude wrote both the gate code and its tests, so a shared misunderstanding of
+   APPROVAL.md would pass its own tests.
+2. runs/, evaluation/, demos/ and controlled-failure/ are written outside the write
+   policy, which only covers state/ and jobs/.
+3. The gate trusts the typed name "Chethan" and can't verify who typed it, and name
+   removal only catches names after cue words like "Recruiter:".
+4. The evaluation set is too easy: most items already failed several checks, and
+   item 6 nearly passed, so the 7/7 skip rate looks better than the filter really is.
 
 ## 2. The review
 
