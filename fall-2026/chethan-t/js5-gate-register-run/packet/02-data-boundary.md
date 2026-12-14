@@ -17,6 +17,7 @@ The labels, storage, retention and deletion for each kind of data are in [REGIST
 | Chethan's verdicts, refusals, approvals | personal (his) | yes, as coursework (`state/approvals/`) |
 | Claude Code transcripts | personal | no |
 | Chethan's real résumé | personal | no, and never given to the agent |
+| Posting text sent to Claude for the fit score | public (redacted) | no: it goes to Anthropic through `claude -p`; only the score comes back (added Dec 14) |
 
 ## What the code enforces
 

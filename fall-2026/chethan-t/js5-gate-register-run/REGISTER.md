@@ -8,6 +8,7 @@
 | Chethan's hand labels, verdicts, sign-offs | personal (Chethan's) | repo | kept as coursework | Chethan decides |
 | Claude Code session transcripts | personal | Chethan's Mac only, never committed | grades are final | deleting the ~/.claude project logs |
 | Chethan's real résumé | personal | Chethan's Mac only, never in the repo or the agent | — | — |
+| Posting text sent to Claude for the fit score (added Dec 14, review finding 9) | public (redacted posting: title, location, first 6,000 characters of the description) | sent to Anthropic through `claude -p` under Chethan's Claude Code login, only for postings that pass the filter (1 on Dec 12); only the score comes back into the repo | under Anthropic's terms, not this repo's | outside this repo's control |
 
 ## Owners
 - Decides what the agent may do: Chethan only.
@@ -17,6 +18,7 @@
 - Apply, email, message, or log in anywhere.
 - Send any draft without Chethan.
 - Fetch outside the allow-list (the board APIs only).
+  (Added Dec 14: the board-API limit covers fetching. Posting text is also *sent* to Anthropic through `claude -p` for the fit score; see the last row of Data.)
 - Store another person's data: recruiter names, emails, and phone numbers in postings are removed before saving.
 - Use Chethan's real résumé.
 
