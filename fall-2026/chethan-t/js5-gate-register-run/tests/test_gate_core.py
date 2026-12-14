@@ -243,6 +243,32 @@ def test_gone_posting_refuses_before_acting():
     assert [x["id"] for x in bad] == ["SYNTHETIC-2"] and "404" in bad[0]["reasons"][0]
 
 
+def _with_rejected_posting():
+    """A hand-made shortlist (like the SYNTHETIC recovery) holding one posting the filter rejected."""
+    p = proposal([cand(1), cand(2)])
+    p["shortlist"][1]["verdict"] = "rejected"
+    p["fingerprint"] = G.proposal_fingerprint(p)
+    return p
+
+
+def test_filter_rejected_posting_refuses_even_if_live_and_unchanged():
+    """Review finding 1: APPROVAL.md section 4, "a shortlisted posting fails a check" -> refuse."""
+    p = _with_rejected_posting()
+    out = G.decide(p, approve(p), now=T0, newer_run=None, recheck=live, paused=False)
+    assert out["decision"] == "refuse"
+    bad = [x for x in out["postings"] if x["decision"] == "refuse"]
+    assert [x["id"] for x in bad] == ["SYNTHETIC-2"] and any("rejected" in r for r in bad[0]["reasons"])
+
+
+def test_filter_rejected_posting_refuses_even_if_the_board_cannot_be_reached():
+    p = _with_rejected_posting()
+
+    def recheck(x):
+        return {"result": "cannot_tell", "reason": "HTTP 429", "http_status": 429, "title": None, "url": None, "verdict": None}
+    out = G.decide(p, approve(p), now=T0, newer_run=None, recheck=recheck, paused=False)
+    assert out["decision"] == "refuse"
+
+
 def test_posting_changed_on_the_board_refuses():
     p = proposal([cand(1)])
 
